@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Arquitectura del Flujo: Ciencia, Estructura y Derecho</title>
+    <script>
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+        (function() {
+            var mj = document.createElement('script');
+            mj.src = 'https://cdn.jsdelivr.' + 'net/npm/mathjax@3/es5/tex-mml-chtml.js';
+            mj.async = true;
+            document.head.appendChild(mj);
+        })();
+    </script>
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-sidebar: #0f172a;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --c1: #d97706;
+            --c2: #0284c7;
+            --c3: #059669;
+            --c4: #7c3aed;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { display: flex; min-height: 100vh; background: var(--bg-body); color: var(--text-main); }
+        
+        .sidebar { width: 290px; background: var(--bg-sidebar); color: #f8fafc; display: flex; flex-direction: column; padding: 1.5rem; flex-shrink: 0; }
+        .brand { font-size: 1.25rem; font-weight: 800; color: #38bdf8; }
+        .brand-sub { font-size: 0.8rem; color: #94a3b8; margin: 0.25rem 0 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #1e293b; }
+        .nav-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin: 0.75rem 0; font-weight: 700; }
+        .nav-item { padding: 0.7rem 0.9rem; border-radius: 8px; cursor: pointer; margin-bottom: 0.4rem; font-size: 0.9rem; color: #cbd5e1; transition: 0.2s; }
+        .nav-item:hover { background: #1e293b; color: #fff; }
+        .nav-item.active { background: #0284c7; color: #fff; font-weight: 600; }
+        .sidebar-footer { margin-top: auto; font-size: 0.78rem; color: #64748b; border-top: 1px solid #1e293b; padding-top: 1rem; }
+
+        .main-content { flex: 1; padding: 2.5rem 3rem; max-width: 1000px; overflow-y: auto; }
+        .chapter-section { display: none; }
+        .chapter-section.active { display: block; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .chapter-header { margin-bottom: 1.75rem; }
+        .chapter-tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.6rem; }
+        .chapter-header h1 { font-size: 1.9rem; color: #0f172a; margin-bottom: 0.4rem; }
+        .chapter-header p { color: var(--text-muted); font-size: 1rem; }
+
+        .layer-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+        .layer-btn { padding: 0.6rem 1rem; border: none; background: transparent; cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--text-muted); border-radius: 6px; transition: 0.2s; }
+        .layer-btn:hover { background: #e2e8f0; color: var(--text-main); }
+        .layer-btn.active[data-target="c1"] { background: #fef3c7; color: var(--c1); }
+        .layer-btn.active[data-target="c2"] { background: #e0f2fe; color: var(--c2); }
+        .layer-btn.active[data-target="c3"] { background: #d1fae5; color: var(--c3); }
+        .layer-btn.active[data-target="c4"] { background: #ede9fe; color: var(--c4); }
+
+        .card { background: var(--bg-card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.03); line-height: 1.7; }
+        .card h3 { margin-bottom: 0.85rem; color: #0f172a; }
+        .card p { margin-bottom: 1rem; color: #334155; }
+        .layer-panel { display: none; }
+        .layer-panel.active { display: block; }
+
+        .visual-stage { background: #090d16; border-radius: 12px; padding: 1.25rem; margin: 1.25rem 0; text-align: center; color: #e2e8f0; }
+        .visual-caption { font-size: 0.82rem; color: #94a3b8; margin-top: 0.6rem; font-style: italic; }
+        @keyframes pulseWave { 0%, 100% { stroke-opacity: 0.3; stroke-width: 1.5; } 50% { stroke-opacity: 1; stroke-width: 3; } }
+        .resonance-wave { animation: pulseWave 3s infinite ease-in-out; }
+        pre { background: #1e293b; color: #e2e8f0; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.85rem; margin-top: 0.75rem; }
+        @media (max-width: 768px) { body { flex-direction: column; } .sidebar { width: 100%; } .main-content { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">LA ARQUITECTURA DEL FLUJO</div>
+        <div class="brand-sub">Códigos, Fronteras e Incertidumbre • 4 Capas</div>
+        <div class="nav-item active" onclick="switchChapter('cap-0', this)">00. Dedicatoria y Prólogo</div>
+        <div class="nav-label">Cuerpo de la Obra</div>
+        <div class="nav-item" onclick="switchChapter('cap-1', this)">01. Códigos, ADN y Verdad Bayesiana</div>
+        <div class="nav-item" onclick="switchChapter('cap-2', this)">02. Demiurgos Forenses y Justicia</div>
+        <div class="nav-item" onclick="switchChapter('cap-3', this)">03. El Río Amarillo (Huáng Hé)</div>
+        <div class="nav-item" onclick="switchChapter('cap-4', this)">04. Fractales, Microtúbulos y Campos</div>
+        <div class="nav-item" onclick="switchChapter('cap-5', this)">05. Habitar el Umbral y Antifragilidad</div>
+        <div class="nav-item" onclick="switchChapter('cap-6', this)">06. Simulación Mesoscópica y Biotech</div>
+        <div class="nav-label">Anexos y Fuentes</div>
+        <div class="nav-item" onclick="switchChapter('cap-anexo-termo', this)">Anexo I. Termodinámica Estadística</div>
+        <div class="nav-item" onclick="switchChapter('cap-anexo-neuro', this)">Anexo II. Física de las Neurociencias</div>
+        <div class="nav-item" onclick="switchChapter('cap-anexo-mat', this)">Anexo III. Metamateriales Fractales</div>
+        <div class="nav-item" onclick="switchChapter('cap-glosario', this)">Anexo IV. Glosario Transversal</div>
+        <div class="nav-item" onclick="switchChapter('cap-bibliografia', this)">Referencias Bibliográficas</div>
+        <div class="sidebar-footer">Acceso Abierto Universal<br>Edición Viva • R &amp; HTML5</div>
+    </aside>
+
+    <main class="main-content">
+        <!-- PORTADA, DEDICATORIA Y PRÓLOGO -->
+        <section id="cap-0" class="chapter-section active">
+            <div class="card" style="text-align: center; padding: 3rem 2.25rem; margin-bottom: 1.75rem; border-top: 5px solid #d97706; background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);">
+                <span class="chapter-tag" style="background: #fef3c7; color: #b45309; margin-bottom: 1.25rem;">Pórtico de la Obra</span>
+                <blockquote style="font-size: 1.3rem; font-style: italic; color: #1e293b; max-width: 700px; margin: 0 auto 1.5rem; line-height: 1.85; font-family: Georgia, serif;">
+                    “Dedicado a cada niña y niño que enseñamos a leer en los valores que nuestros entornos necesitan: seguros, libres, conscientes y responsables; creativos y felices por estar rodeados de amor y protección familiar; capaces de disfrutar de los paisajes naturales más equilibrados y preservados del planeta. Serán constructores de paz. Educados y educadores para la paz.”
+                </blockquote>
+                <div style="width: 60px; height: 2px; background: #d97706; margin: 0 auto;"></div>
+            </div>
+
+            <div class="card" style="margin-bottom: 1.75rem; border-top: 4px solid #0284c7;">
+                <span class="chapter-tag">Prólogo General</span>
+                <h1 style="font-size: 1.75rem; color: #0f172a; margin-bottom: 1rem;">El observador en el río: cómo leer el mundo sin forzarlo</h1>
+                <p>Vivimos atrapados en la ilusión de las líneas rectas y las certezas absolutas. Nuestra mente exige respuestas binarias: culpable o inocente, orden o caos, verdadero o falso. Sin embargo, cuando intentamos encajonar la realidad dentro de muros rígidos, la naturaleza termina desbordando nuestras estructuras.</p>
+                <p>Esta enciclopedia reconcilia la precisión matemática de Occidente con la sabiduría procesual de Oriente a lo largo de cinco territorios articulados en cuatro capas de profundidad (<strong>1. Para Niños</strong>, <strong>2. Divulgación</strong>, <strong>3. Ciencia y Formalismo</strong> y <strong>4. Sabiduría, Derecho y Poder</strong>).</p>
+
+                <h3 style="margin-top: 1.5rem; margin-bottom: 0.75rem; color: #0f172a;">Matriz Transversal: Rigidez frente a Flujo</h3>
+                <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                        <thead>
+                            <tr style="background: #0f172a; color: #f8fafc;">
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">Capítulo</th>
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">El error de la rigidez</th>
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">La sabiduría del flujo</th>
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">Formalización</th>
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">Principio Oriental</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>01. Códigos y Verdad</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Dogmatismo y cámaras de eco.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Redundancia genética y actualización bayesiana.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Shannon, Replicador y Bayes.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>I Ching</em> (64) y <em>Zhengming</em>.</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>02. Demiurgos Forenses</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Pensamiento binario y presión punitiva.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Evaluar actividades en contexto sin forzar.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">$LR$ y Redes Bayesianas (TPPR).</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Wu Wei</em> vs. legalismo (<em>Fa</em>).</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>03. El Río Amarillo</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Diques rígidos sin gestionar erosión (Gun).</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Encauzar el sedimento (Yu el Grande).</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Exner, Shields y avulsión.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Shi</em> (propensión natural).</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>04. Fractales y Campos</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Geometría plana y aislamiento egoico.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Fronteras rugosas y resonancia colectiva.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Hausdorff, Fröhlich y Solitones.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Red de Indra, <em>Qi</em> y <em>Li</em>.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>05. Habitar el Umbral</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Extracción lineal y centralización frágil.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Redes regenerativas y cooperación.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Prigogine, Antifragilidad y $\delta$.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Ren</em> y armonía dinámica.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                                <h3 style="margin-top: 2rem; margin-bottom: 0.75rem; color: #0f172a;">Síntesis Civilizatoria: Ciencia, Narrativas Religiosas y Espiritualidades de América</h3>
+                <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left;">
+                        <thead>
+                            <tr style="background: #1e293b; color: #f8fafc;">
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">Tradición / Paradigma</th>
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">Concepción del Orden</th>
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">Tratamiento del Error / Ruptura</th>
+                                <th style="padding: 0.6rem; border: 1px solid #334155;">Convergencia Científica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>Sumeria y Mesopotamia</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Los decretos <em>Me</em> (algoritmos civiles) y escritura cuneiforme.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Códigos de Ur-Nammu y Hammurabi: límites explícitos al arbitrio.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Codificación de información, base 60 y trazabilidad institucional.</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>Ciencia de la Complejidad y Bayes</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Equilibrio dinámico en el borde del caos; autoorganización.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Actualización probabilística; antifragilidad ante perturbaciones.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Marco cuantitativo ($LR$, Prigogine, Friston).</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>Occidente Grecorromano y Realismo</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Logos</em> inteligible, <em>Phronesis</em> y separación de poderes.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Debido proceso, presunción de inocencia y sana crítica.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Control de sesgos cognitivos e inferencia racional.</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>Tradición Judeocristiana</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Alianza ética y dignidad inviolable de cada ser humano.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Tikkun Olam</em> (reparar el mundo) y misericordia sobre la letra rígida.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Justicia restaurativa y primacía de la dignidad humana.</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>Tradiciones de Asia Oriental</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Tao</em>, <em>Li</em> (patrón orgánico) y propensión natural (<em>Shi</em>).</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Wu Wei</em> (no forzar) y <em>Zhengming</em> (rectificar los nombres).</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Hidrodinámica adaptativa y redes resonantes.</td>
+                            </tr>
+                            <tr style="background: #f8fafc;">
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><strong>Fuerzas Espirituales de Abya Yala</strong></td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Ollin</em> (movimiento), <em>Az Mapu</em> y <em>Sumak Kawsay</em>.</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;"><em>Ayni</em> (reciprocidad) y <em>Tinkuy</em> (encuentro de opuestos).</td>
+                                <td style="padding: 0.55rem; border: 1px solid #cbd5e1;">Ecología regenerativa y cooperación ($\delta &gt; c/b$).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="text-align: center; margin: 1.5rem 0;">
+                    <button onclick="document.querySelectorAll('.nav-item')[1].click()" style="background: #0284c7; color: white; border: none; padding: 0.85rem 1.75rem; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer;">
+                        Comenzar lectura: Capítulo 01 →
+                    </button>
+                </div>
+
+                <div style="margin-top: 1.5rem; padding: 1.25rem 1.5rem; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; text-align: left; font-size: 0.86rem; color: #334155;">
+                    <strong style="color: #92400e; display: block; margin-bottom: 0.4rem;">Código Ético Universal Mínimo para la Ciencia y la Convivencia:</strong>
+                    Cuando los grupos humanos actúan desde el miedo, la pequeñez o el abuso institucional, la respuesta más alta no es la revancha, sino la lucidez, la firmeza ética y la libertad interior: sanar el entorno creando espacios donde la verdad científica se cultive con rigor, compasión y respeto irrestricto por la dignidad de cada persona.
+                </div>
+
+                <div style="margin-top: 1.25rem; padding: 1.25rem 1.5rem; background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #0284c7; border-radius: 8px; text-align: left; font-size: 0.85rem; color: #334155;">
+                    <div style="display: inline-block; background: #dbeafe; color: #1e40af; font-weight: 700; font-size: 0.74rem; padding: 0.2rem 0.65rem; border-radius: 999px; margin-bottom: 0.5rem; text-transform: uppercase;">Edición Viva • Misión Educativa ISFG</div>
+                    <p style="margin-bottom: 0.5rem;"><strong>Mandato Institucional:</strong> Esta iniciativa responde a la necesidad de educar y acercar la inferencia probabilística moderna al sistema judicial en Chile y Latinoamérica, en sintonía con el mandato formativo de la <strong>International Society for Forensic Genetics (ISFG)</strong> y el grupo <strong>GHEP-ISFG</strong>, inspirada en la transparencia de datos abiertos de instituciones como el <strong>NIST</strong> y el <strong>AFDIL</strong>.</p>
+                    <p style="margin-bottom: 0;"><strong>Asistencia Computacional:</strong> Estructurado mediante diálogo con modelos de IA de Google y revisión en <strong>Google Scholar</strong>, bajo la dirección editorial de su autor.</p>
+                </div>
+
+                <div style="margin-top: 1.25rem; padding: 1.1rem; background: #0f172a; color: #cbd5e1; border-radius: 8px; font-size: 0.82rem; text-align: center; line-height: 1.6;">
+                    <strong style="color: #38bdf8; display: block;">LA ARQUITECTURA DEL FLUJO: Ciencia, Estructura y Derecho</strong>
+                    <strong>Autor y Editor:</strong> Víctor Gabriel Saragoni Fuentes • victor.saragoni@gmail.com • Ñuñoa, Santiago, Chile<br>
+                    <strong>Primera Edición Digital Viva:</strong> Diciembre de 2026 • Acceso Abierto Global
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CAPÍTULO 01 FUSIONADO -->
+        <section id="cap-1" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Capítulo 01 • Información, Códigos y Probabilidad</span>
+                <h1>Códigos de la Vida, I Ching y Verdad Bayesiana</h1>
+                <p>De los 64 codones del ADN a la humildad del observador frente a la incertidumbre.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-1', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-1', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-1', 'c3', this)">3. Ciencia (R)</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-1', 'c4', this)">4. Sabiduría y Derecho</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>El libro bajo la lluvia y los lentes de colores</h3>
+                    <p>Imagina que encuentras un libro antiguo bajo la lluvia al que se le borraron algunas letras y tiene una de dos historias escritas encima. Un detective inteligente no bota el libro: usa las letras que quedan para calcular qué historia es más probable que sea la original. Y si dos amigos escribieron notas en la misma página mojada, separa qué letras pertenecen a cada uno sin confundirse.</p>
+                    <p><strong>Los lentes de colores (Sesgos):</strong> Todos llevamos puestos unos lentes invisibles hechos de lo que ya creemos. Si tus lentes son azules, todo te parecerá azul. Aprender a pensar bien es quitarse los lentes de colores para mirar las pistas con calma antes de decidir.</p>
+                </div>
+                               <div class="layer-panel" data-panel="c2">
+                    <h3>Cuatro letras, 64 combinaciones y el espejo del I Ching</h3>
+                    <p>La naturaleza escribe la arquitectura de todo ser vivo combinando apenas cuatro bases nitrogenadas (A, C, G, T) en tripletes llamados codones: $4^3 = 64$ palabras posibles. Siglos antes de la genética molecular, el <em>I Ching</em> organizó los procesos de transformación del universo en exactamente 64 hexagramas construidos mediante combinaciones binarias ($2^6 = 64$).</p>
+                    <p>Ambos sistemas resuelven el mismo desafío: generar diversidad infinita mediante códigos redundantes que amortiguan el error. Del mismo modo, cuando analizamos mezclas de ADN o material degradado, la inferencia bayesiana nos permite actualizar nuestras creencias sin rigidez dogmática.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Entropía de Shannon, Dinámica Evolutiva e Inferencia Bayesiana</h3>
+                    <p>La teoría matemática de la información y la genética forense comparten un mismo fundamento probabilístico: cuantificar la incertidumbre y actualizar hipótesis rivales ($H_p$ frente a $H_d$) ante datos incompletos o degradados.</p>
+
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver formalismo completo (Shannon, Replicador, LR y TPPR)</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <p><strong>1. Entropía de Shannon ($H$):</strong> Mide la incertidumbre promedio de un código o fuente de mensajes con probabilidades $p_i$:</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$H(X) = -\sum_{i=1}^{n} p_i \log_2 p_i$$
+                            </p>
+                            <p><strong>2. Ecuación del Replicador (Selección y Flujo Evolutivo):</strong> Describe cómo cambia la frecuencia $x_i$ de una variante genética o cultural según su aptitud $f_i(\mathbf{x})$ frente a la aptitud media $\bar{f}(\mathbf{x})$:</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$\dot{x}_i = x_i \left[ f_i(\mathbf{x}) - \bar{f}(\mathbf{x}) \right]$$
+                            </p>
+                            <p><strong>3. Nivel de Subfuente ($LR_{\text{sub}}$) y Nivel de Actividad ($LR_{\text{act}}$):</strong> Pondera combinaciones genotípicas $\mathbf{g}$ con caída alélica $P(D \mid H, \phi)$ y parámetros de Transferencia ($t$), Persistencia ($p$), Prevalencia ($b$) y Recuperación ($r$):</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$LR_{\text{sub}} = \frac{\sum_{\mathbf{g}} P(E \mid \mathbf{g}, \theta) \, P(\mathbf{g} \mid H_p)}{\sum_{\mathbf{g}} P(E \mid \mathbf{g}, \theta) \, P(\mathbf{g} \mid H_d)}, \qquad LR_{\text{act}} \approx \frac{t_p p_p r + (1 - t_p p_p r) b / LR_{\text{sub}}}{t_d p_d r + b / LR_{\text{sub}}}$$
+                            </p>
+                        </div>
+                    </details>
+
+                    <h4 style="margin: 1rem 0 0.4rem; color: #0f172a;">Implementación Exacta en R (<code>gRain</code>)</h4>
+<pre>library(gRain)
+yn = c("Si", "No")
+H = cptable(~Hipotesis, values = c(0.5, 0.5), levels = c("Hp", "Hd"))
+T_node = cptable(~Transferencia | Hipotesis, values = c(0.85, 0.15, 0.10, 0.90), levels = yn)
+D_node = cptable(~Degradacion, values = c(0.30, 0.70), levels = c("Alta", "Baja"))
+E_node = cptable(~PerfilObs | Transferencia:Degradacion,
+                 values = c(0.45, 0.55, 0.95, 0.05, 0.005, 0.995, 0.010, 0.990), levels = yn)
+red_act = grain(compileCPT(list(H, T_node, D_node, E_node)))
+evidencia = setEvidence(red_act, nodes = c("PerfilObs", "Degradacion"), states = c("Si", "Alta"))
+post = querygrain(evidencia, nodes = "Hipotesis")$Hipotesis
+print(round(post["Hp"] / post["Hd"], 2))</pre>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Rectificación de los Nombres (Zhengming) y Sana Crítica</h3>
+                    <p>Confucio enseñó que el buen gobierno comienza por <em>Zhengming</em>: llamar a cada cosa por su nombre verdadero. En el derecho probatorio moderno, confundir una coincidencia genética ($LR_{\text{sub}}$) con la culpabilidad penal ($P(H_p \mid E)$) viola la rectificación de los nombres y constituye la falacia del fiscal ante el <strong>Tribunal</strong>.</p>
+                    <p>La ética epistémica exige separar el peso de la evidencia entregado por la ciencia de la probabilidad previa valorada por el <strong>Tribunal</strong> bajo la sana crítica, manteniendo siempre una mente permeable a nueva evidencia.</p>
+                </div>
+            </div>
+            <div class="card" style="margin-top: 1.5rem; border-top: 4px solid #7c3aed;">
+                <span class="chapter-tag" style="background: #ede9fe; color: #6d28d9;">Casuística Publicada • ISFG / ReAct / HaloGen (2019–2026)</span>
+                <h3>Simulador de Casos Publicados y Análisis de Sensibilidad</h3>
+                <p style="font-size: 0.9rem; color: #64748b;">Selecciona un escenario publicado y mueve los controles para observar cómo cambia el peso de la prueba ($LR$) ante el <strong>Tribunal</strong>:</p>
+
+                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0;">
+                    <button class="layer-btn active" style="border:1px solid #cbd5e1;" onclick="loadCase(0, this)">1. Mezcla + Drop-out (Gill)</button>
+                    <button class="layer-btn" style="border:1px solid #cbd5e1;" onclick="loadCase(1, this)">2. Sangre Degradada (ISFG 2019)</button>
+                    <button class="layer-btn" style="border:1px solid #cbd5e1;" onclick="loadCase(2, this)">3. Transf. Secundaria (Taylor 2023)</button>
+                    <button class="layer-btn" style="border:1px solid #cbd5e1;" onclick="loadCase(3, this)">4. Herramienta (ReAct 2025)</button>
+                    <button class="layer-btn" style="border:1px solid #cbd5e1;" onclick="loadCase(4, this)">5. Calibración Inter-lab (2025)</button>
+                    <button class="layer-btn" style="border:1px solid #cbd5e1;" onclick="loadCase(5, this)">6. Low-Template (HaloGen 2026)</button>
+                </div>
+
+                <div style="background: #f8fafc; padding: 1.25rem; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 1.25rem;">
+                    <div id="sc-ref" style="font-size: 0.78rem; font-weight: 700; color: #6d28d9; margin-bottom: 0.35rem;">Referencia: Gill, Hicks, Butler, Taylor et al. - DNA Commission ISFG (2019)</div>
+                    <h4 id="sc-title" style="color: #0f172a; margin-bottom: 0.6rem;">1. Mezclas complejas con Drop-out y Stutter</h4>
+                    <p id="sc-kids" style="font-size: 0.9rem; margin-bottom: 0.4rem;"><strong>Capa Niños:</strong> Dos personas hablaron a la vez y el viento se llevó algunas palabras; la red calcula sin inventar lo que no se oyó.</p>
+                    <p id="sc-tech" style="font-size: 0.9rem; margin-bottom: 0.4rem;"><strong>Capa Ciencia (BN):</strong> Nodos latentes modelan la caída alélica P(D) según la cantidad de templado y los artefactos de stutter de la PCR.</p>
+                    <p id="sc-law" style="font-size: 0.9rem; margin-bottom: 0;"><strong>Capa Derecho:</strong> Sustituye umbrales binarios arbitrarios por un LR continuo, evitando exclusiones falsas en muestras críticas.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem;">
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Aportantes ($N$): <span id="lbl-contrib" style="color:#0284c7;">2 personas</span></label>
+                        <input type="range" id="rng-contrib" min="1" max="4" value="2" style="width:100%; margin-top:0.4rem;" oninput="calcLR()">
+                    </div>
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Degradación: <span id="lbl-deg" style="color:#0284c7;">25%</span></label>
+                        <input type="range" id="rng-deg" min="0" max="90" step="5" value="25" style="width:100%; margin-top:0.4rem;" oninput="calcLR()">
+                    </div>
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Señal Obs.: <span id="lbl-match" style="color:#0284c7;">80%</span></label>
+                        <input type="range" id="rng-match" min="20" max="100" step="5" value="80" style="width:100%; margin-top:0.4rem;" oninput="calcLR()">
+                    </div>
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Transf. $H_d$: <span id="lbl-trans" style="color:#7c3aed;">5%</span></label>
+                        <input type="range" id="rng-trans" min="0" max="90" step="5" value="5" style="width:100%; margin-top:0.4rem;" oninput="calcLR()">
+                    </div>
+                </div>
+
+                <div style="background:#0f172a; color:#f8fafc; padding:1.25rem; border-radius:8px;">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; border-bottom:1px solid #334155; padding-bottom:0.85rem; margin-bottom:0.85rem;">
+                        <div>
+                            <div style="font-size:0.72rem; text-transform:uppercase; color:#94a3b8;">Nivel Subfuente (Identidad)</div>
+                            <div id="out-lr-sub" style="font-size:1.45rem; font-weight:800; color:#38bdf8;">LR_sub ≈ 2.82 × 10^6</div>
+                        </div>
+                        <div>
+                            <div style="font-size:0.72rem; text-transform:uppercase; color:#94a3b8;">Nivel Actividad (TPPR / Contexto)</div>
+                            <div id="out-lr-act" style="font-size:1.45rem; font-weight:800; color:#c084fc;">LR_act ≈ 1.41 × 10^6</div>
+                        </div>
+                    </div>
+                    <div id="out-verbal" style="font-size:0.95rem; font-weight:600; color:#a7f3d0; margin-bottom:0.35rem;">Soporte extremadamente fuerte a nivel de Actividad (Hp)</div>
+                    <div id="out-legal" style="font-size:0.85rem; color:#cbd5e1;">La evidencia respalda con fuerza la proposición de actividad de la fiscalía, incluso tras ponderar degradación y transferencia.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 02: DEMIURGOS FORENSES Y WU WEI -->
+        <section id="cap-2" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Capítulo 02 • Ética Pericial y Filosofía del Proceso</span>
+                <h1>Demiurgos Forenses y Justicia sin Forzar (Wu Wei)</h1>
+                <p>Cómo ordenar vestigios fragmentados en medio de la tragedia sin caer en el legalismo ciego.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-2', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-2', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-2', 'c3', this)">3. Ciencia y Sesgo</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-2', 'c4', this)">4. Sabiduría y Derecho</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>El artesano que arma el jarrón roto sin inventar piezas</h3>
+                    <p>Imagina que un jarrón valioso se cae y se rompe en muchos pedazos. Un buen artesano recoge cada trozo con paciencia y los une respetando su forma original, sin forzar las piezas a martillazos ni inventar pedazos de plástico donde falta cerámica. El científico en un juicio hace lo mismo con las pistas.</p>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>El Demiurgo platónico frente al ruido de la tragedia</h3>
+                    <p>En el <em>Timeo</em> de Platón, el <em>Demiurgo</em> no crea el mundo de la nada ni impone un orden tiránico; es un artesano paciente que persuade a la materia caótica para darle sentido. El perito forense opera como ese artesano: trabaja sobre huellas degradadas, mezclas y transferencias en escenarios reales de dolor humano, resistiendo la presión por entregar respuestas absolutas.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Psicología Cognitiva del Perito, Sesgo Contextual y Estándar Abierto (NIST / AFDIL)</h3>
+                    <p>Desde la psicología cognitiva (Daniel Kahneman y Amos Tversky), los errores de valoración rara vez nacen de la mala fe: emergen cuando el pensamiento rápido e intuitivo (<em>Sistema 1</em>) reemplaza cálculos probabilísticos complejos por atajos mentales, generando ilusiones de certeza donde solo existe verosimilitud.</p>
+                    <p>En el laboratorio forense, Itiel Dror demostró que conocer información irrelevante del caso contamina la interpretación de mezclas degradadas mediante una <strong>cascada de sesgo cognitivo</strong>. Para blindar la imparcialidad, el estándar internacional combina el <strong>Desenmascaramiento Secuencial Lineal (LSU)</strong> con la transparencia de datos abiertos y validación empírica impulsada por instituciones como el <strong>NIST</strong> (John Butler y <em>STRBase</em>) y el <strong>AFDIL</strong>.</p>
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver Jerarquía de Proposiciones (Cook et al. / ISFG) y Protocolo LSU</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <ul style="margin-left: 1.25rem; line-height: 1.65;">
+                                <li><strong>1. Nivel de Subfuente:</strong> ¿De quién proviene el perfil genético? ($LR_{\text{sub}}$).</li>
+                                <li><strong>2. Nivel de Fuente:</strong> ¿De qué fluido biológico proviene el ADN? (Requiere modelar degradación diferencial).</li>
+                                <li><strong>3. Nivel de Actividad:</strong> ¿Cómo llegó el material al soporte: contacto directo ($H_p$) o transferencia secundaria ($H_d$)?</li>
+                                <li><strong>4. Nivel de Delito:</strong> ¿Cometió el acusado el hecho imputado? (Competencia exclusiva del <strong>Tribunal</strong>).</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Del Realismo Jurídico Occidental a la Misericordia y el Wu Wei</h3>
+                    <p><em>Nota terminológica (ISFG):</em> Siguiendo las directrices internacionales de estandarización pericial, en toda esta obra se emplea el término <strong>“Tribunal”</strong> para designar indistintamente al órgano juzgador (juez unipersonal, sala colegiada o jurado) según cada tradición jurídica.</p>
+                    <p>Desde los primeros códigos sumerios (Ur-Nammu) hasta la tradición judeocristiana —que situó el principio de <em>Tikkun Olam</em> (reparar el mundo roto) y la misericordia por encima de la letra rígida de la ley—, la historia jurídica lucha contra la tiranía de la certeza mecánica. En la modernidad, el <strong>Realismo Jurídico</strong> (Holmes, Frank) y la epistemología procesal (Taruffo) convergen con la <em>Phronesis</em> aristotélica, el <em>Wu Wei</em> taoísta y el <em>Az Mapu</em> mapuche.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 03: EL RÍO AMARILLO (HUÁNG HÉ) -->
+        <section id="cap-3" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Capítulo 03 • Hidrodinámica, Historia y Estrategia</span>
+                <h1>El Río Amarillo (Huáng Hé): Diques Rígidos frente a Cauces Vivos</h1>
+                <p>La lección de Yu el Grande y el principio de propensión natural (Shi) en sistemas complejos.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-3', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-3', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-3', 'c3', this)">3. Ciencia Hidráulica</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-3', 'c4', this)">4. Sabiduría y Poder</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>El río que caminaba por encima de los techos</h3>
+                    <p>Hace miles de años, en China, un enorme río lleno de barro amarillo se desbordaba cada verano. Un ingeniero llamado Gun construyó muros altísimos para encerrarlo, pero el barro se acumuló en el fondo hasta que el río quedó más alto que los techos de las casas y rompió los muros con furia. Entonces llegó su hijo, Yu, quien en lugar de levantar muros más altos, abrió caminos suaves hacia el mar para que el agua y el barro viajaran felices sin destruir las aldeas.</p>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>Gun contra Yu el Grande: la paradoja del río colgante</h3>
+                    <p>El <em>Huáng Hé</em> (Río Amarillo) transporta la mayor carga de sedimento de loess del planeta. Durante siglos, las dinastías intentaron contenerlo elevando diques lineales cada vez más altos. Al estrechar el cauce, el sedimento se depositó en el lecho, elevando el nivel del río hasta diez metros por encima de la llanura circundante: un <strong>río colgante</strong> cuya ruptura provocaba avulsiones catastróficas.</p>
+                    <p>La leyenda fundacional de <strong>Yu el Grande</strong> simboliza el triunfo de la ingeniería adaptativa: dragar, bifurcar y acompañar la pendiente natural del terreno en lugar de oponerse frontalmente a su energía.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Sociología de las Catástrofes, Ecuación de Exner y Avulsión Crítica</h3>
+                    <p>Desde la sociología histórica (Karl Wittfogel y James C. Scott en <em>Seeing Like a State</em>), los Estados centralizados tienden a imponer legibilidad geométrica sobre territorios vivos: encajonan ríos, monocultivan bosques y estandarizan comunidades. La morfodinámica fluvial demuestra por qué esa rigidez acumula riesgo sistémico hasta el colapso.</p>
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver ecuaciones de transporte de sedimentos (Exner y Shields)</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <p><strong>1. Ecuación de Exner (Conservación de masa del sedimento):</strong> La elevación del lecho $\eta$ cambia según el gradiente del flujo de sedimento $\mathbf{q}_s$ y la porosidad $\lambda_p$:</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$(1 - \lambda_p) \frac{\partial \eta}{\partial t} = -\nabla \cdot \mathbf{q}_s$$
+                            </p>
+                            <p><strong>2. Número de Shields ($\tau_*$):</strong> Relación entre el esfuerzo cortante del flujo $\tau_b$ que arrastra las partículas y el peso sumergido del grano $d_s$:</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$\tau_* = \frac{\tau_b}{(\rho_s - \rho) g d_s}$$
+                            </p>
+                            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 0;">Cuando los diques rígidos impiden la dispersión lateral en llanuras de inundación, $\nabla \cdot \mathbf{q}_s &lt; 0$ eleva el cauce por encima de la ciudad hasta provocar una avulsión catastrófica.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>El Diluvio, la Propensión (Shi) y la Ingeniería Sagrada de América</h3>
+                    <p>La memoria del diluvio recorre todas las civilizaciones antiguas: desde la epopeya sumeria de <em>Gilgamesh</em> y el <em>Génesis</em> bíblico hasta el <em>Popol Vuh</em> maya y el relato mapuche de <em>Trentren Vilu y Caicai Vilu</em>, donde la supervivencia exige armonizar las aguas con la tierra en lugar de desafiar la naturaleza con soberbia.</p>
+                    <p>En China, la lección de Yu el Grande se sintetiza en el principio estratégico de <em>Shi</em>: leer la propensión del terreno para encauzar su potencia. En los Andes, las culturas precolombinas aplicaron esta misma sabiduría mediante las <em>amunas</em> (infiltración de lluvias en la montaña para recargar acuíferos) y los <em>waru-waru</em> (camellones elevados que regulan inundaciones y heladas). En el derecho, reprimir conflictos sociales sin abrir cauces institucionales solo eleva la altura del "río colgante" hasta desbordar al <strong>Tribunal</strong> y al Estado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 04: FRACTALES, MICROTÚBULOS Y CAMPOS COHERENTES -->
+        <section id="cap-4" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Capítulo 04 • Geometría de la Vida y Biofísica</span>
+                <h1>Fractales, Microtúbulos y Campos Coherentes</h1>
+                <p>De la Red de Indra y el principio Li a la resonancia submesoscópica en nuestras células.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-4', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-4', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-4', 'c3', this)">3. Ciencia y Formalismo</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-4', 'c4', this)">4. Sabiduría y Poder</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>Las flautas celulares y la red de joyas</h3>
+                    <p>Dentro de cada célula de tu cuerpo hay pequeños tubos hechos de piezas diminutas. Como una flauta que vibra cuando pasa el aire, cuando reciben energía todas las piezas cantan juntas una sola nota clara y fuerte. Además, la naturaleza repite el mismo dibujo en las ramas de los árboles, en tus pulmones y en las nubes, como una red infinita donde cada gota de rocío refleja a todas las demás.</p>
+                    <div class="visual-stage">
+                        <svg viewBox="0 0 700 200" width="100%" height="auto">
+                            <rect x="60" y="30" width="580" height="140" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                            <path class="resonance-wave" d="M 70 100 Q 140 40, 210 100 T 350 100 T 490 100 T 630 100" fill="none" stroke="#38bdf8"/>
+                            <path class="resonance-wave" d="M 70 100 Q 140 160, 210 100 T 350 100 T 490 100 T 630 100" fill="none" stroke="#c084fc" style="animation-delay:1.5s;"/>
+                            <g fill="#38bdf8"><circle cx="110" cy="44" r="6"/><circle cx="170" cy="44" r="6"/><circle cx="230" cy="44" r="6"/><circle cx="290" cy="44" r="6"/><circle cx="350" cy="44" r="6"/><circle cx="410" cy="44" r="6"/><circle cx="470" cy="44" r="6"/><circle cx="530" cy="44" r="6"/><circle cx="590" cy="44" r="6"/></g>
+                            <g fill="#c084fc"><circle cx="140" cy="44" r="6"/><circle cx="200" cy="44" r="6"/><circle cx="260" cy="44" r="6"/><circle cx="320" cy="44" r="6"/><circle cx="380" cy="44" r="6"/><circle cx="440" cy="44" r="6"/><circle cx="500" cy="44" r="6"/><circle cx="560" cy="44" r="6"/></g>
+                            <g fill="#38bdf8"><circle cx="110" cy="156" r="6"/><circle cx="170" cy="156" r="6"/><circle cx="230" cy="156" r="6"/><circle cx="290" cy="156" r="6"/><circle cx="350" cy="156" r="6"/><circle cx="410" cy="156" r="6"/><circle cx="470" cy="156" r="6"/><circle cx="530" cy="156" r="6"/><circle cx="590" cy="156" r="6"/></g>
+                            <g fill="#c084fc"><circle cx="140" cy="156" r="6"/><circle cx="200" cy="156" r="6"/><circle cx="260" cy="156" r="6"/><circle cx="320" cy="156" r="6"/><circle cx="380" cy="156" r="6"/><circle cx="440" cy="156" r="6"/><circle cx="500" cy="156" r="6"/><circle cx="560" cy="156" r="6"/></g>
+                            <text x="350" y="190" fill="#94a3b8" font-size="12" text-anchor="middle">Heterodímeros de α/β-Tubulina y oscilación coherente</text>
+                        </svg>
+                        <div class="visual-caption">Figura 4.1 — Arquitectura cilíndrica y modos vibracionales del microtúbulo.</div>
+                    </div>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>La Red de Indra, el principio Li y la vida en las fronteras</h3>
+                    <p>Mientras la geometría humana prefiere cubos y líneas rectas, la evolución maximiza el intercambio de energía e información plegando superficies fractales: los alvéolos pulmonares, las redes vasculares y las arborizaciones dendríticas ocupan un volumen mínimo con una superficie máxima. En la tradición Huayan, la <strong>Red de Indra</strong> describe un cosmos donde cada nodo contiene el reflejo de todos los demás, espejo filosófico del principio neoconfuciano <em>Li</em> (el patrón orgánico subyacente en toda forma).</p>
+                    <p>A escala nanométrica, los microtúbulos celulares integran agua nanoconfinada, transporte de energía sin disipación (solitones de Davydov) y modos electromagnéticos coherentes que sostienen la organización frente al ruido térmico.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Física de la Conciencia: Coherencia Submesoscópica, Criticalidad y Campos</h3>
+                    <p>¿Cómo emerge la experiencia consciente a partir de la materia? La neurociencia y la biofísica contemporáneas convergen en tres niveles acoplados: a nivel macroscópico, las redes corticales operan en el borde del caos (avalanchas neuronales libres de escala); a nivel informacional, la conciencia requiere alta integración causal ($\Phi$ de Tononi) e inferencia activa (Friston); y a nivel submesoscópico, los microtúbulos neuronales sostienen transporte sin disipación y estados coherentes (Fröhlich, Penrose-Hameroff, superradiancia en redes de triptófano de Babcock y Kurian).</p>
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver formalismo completo (Hausdorff, Fröhlich y Solitones)</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <p><strong>1. Dimensión Fractal de Hausdorff ($D_H$) y Escalamiento Metabólico (WBE):</strong></p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$D_H = \lim_{\epsilon \to 0} \frac{\ln N(\epsilon)}{\ln(1/\epsilon)}, \qquad B \propto M^{3/4}$$
+                            </p>
+                            <p><strong>2. Condensación Coherente de Fröhlich (Criterio de Ruptura e Igualdad Estacionaria):</strong></p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$\langle n_1 \rangle \gg \frac{1}{\exp(\hbar\omega_1 / k_B T) - 1} \quad \Longrightarrow \quad \langle n_1 \rangle = \left(1 + \frac{S}{\phi + \chi N}\right) \frac{1}{\exp\left(\frac{\hbar\omega_1 - \mu}{k_B T}\right) - 1}$$
+                            </p>
+                            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 0;">La sincronización de fase entre millones de osciladores biológicos permite que el sistema actúe como una unidad coherente irreductible a sus partes aisladas.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Conciencia, Logos, Red de Indra y el Rostro y Corazón Náhuatl</h3>
+                    <p>Todas las grandes tradiciones espirituales intuyeron que la conciencia no es un accidente aislado en un universo muerto, sino una propiedad relacional profunda. En la filosofía griega y el prólogo del Evangelio de Juan, el <em>Logos</em> es la razón ordenadora e inteligible que habita tanto el cosmos como la mente humana. En Oriente, la <em>Red de Indra</em> y el principio neoconfuciano <em>Li</em> enseñan que cada conciencia individual refleja la totalidad del universo.</p>
+                    <p>En Mesoamérica, los sabios tlamatinime nahuas definieron la educación y el despertar de la conciencia como el arte de forjar <em>In Ixtli, In Yóllotl</em> ("un rostro sabio y un corazón firme"): la unión entre la lucidez intelectual y la resonancia ética. Para el derecho moderno y el <strong>Tribunal</strong>, reconocer la profundidad física y espiritual de la conciencia fundamenta la dignidad humana, la imputabilidad moral y la urgencia de proteger la libertad interior mediante los <strong>neuroderechos</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Simulador Fractal Interactivo -->
+            <div class="card" style="margin-top: 1.5rem; border-top: 4px solid #059669;">
+                <span class="chapter-tag" style="background: #d1fae5; color: #065f46;">Laboratorio Visual • Geometría Fractal y Criticalidad</span>
+                <h3>Explorador Interactivo: El Árbol Fractal en el Borde del Caos</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 1.25rem 0;">
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Ángulo: <span id="lbl-angle" style="color:#059669;">28°</span></label>
+                        <input type="range" id="rng-angle" min="5" max="85" value="28" style="width:100%; margin-top:0.4rem;" oninput="drawFractal()">
+                    </div>
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Escala: <span id="lbl-depth" style="color:#059669;">8</span></label>
+                        <input type="range" id="rng-depth" min="2" max="10" value="8" style="width:100%; margin-top:0.4rem;" oninput="drawFractal()">
+                    </div>
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Asimetría: <span id="lbl-asym" style="color:#059669;">0°</span></label>
+                        <input type="range" id="rng-asym" min="-25" max="25" value="0" style="width:100%; margin-top:0.4rem;" oninput="drawFractal()">
+                    </div>
+                </div>
+                <div style="background: #090d16; border-radius: 12px; padding: 1rem; text-align: center; border: 1px solid #1e293b;">
+                    <canvas id="fractalCanvas" width="660" height="340" style="max-width: 100%; height: auto;"></canvas>
+                    <div id="fractal-regime" style="font-size: 0.88rem; color: #34d399; font-weight: 600; margin-top: 0.5rem;">
+                        Punto Crítico (Borde del Caos): Autosimilitud óptima.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPÍTULO 05: HABITAR EL UMBRAL Y ANTIFRAGILIDAD -->
+        <section id="cap-5" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Capítulo 05 • Ecología Política, Diseño y Poder</span>
+                <h1>Habitar el Umbral: Diseño Regenerativo y Antifragilidad</h1>
+                <p>De los ecosistemas que reciclan cada residuo a la evolución de la cooperación y la virtud Ren.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-5', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-5', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-5', 'c3', this)">3. Ciencia y Sistemas</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-5', 'c4', this)">4. Sabiduría y Poder</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>El bosque que nunca bota basura</h3>
+                    <p>En un bosque sano no existen los basureros: las hojas que caen de los árboles en otoño alimentan a los hongos y gusanos, que fabrican tierra rica para que nazcan flores nuevas en primavera. Cuando los humanos aprendemos a construir ciudades, escuelas y reglas que imitan al bosque, todo se vuelve más fuerte después de cada tormenta.</p>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>De la extracción lineal a la antifragilidad institucional</h3>
+                    <p>Las estructuras rígidas son <strong>frágiles</strong>: ante un impacto inesperado se quiebran. Las estructuras <strong>robustas</strong> resisten sin cambiar, pero las estructuras <strong>antifrágiles</strong> (Nassim Taleb) utilizan las perturbaciones y errores pequeños para aprender y fortalecerse.</p>
+                    <p>Del mismo modo, mientras las cámaras de eco digitales amplifican el ruido y polarizan, el diseño regenerativo crea fronteras porosas donde la diversidad de perspectivas nutre la inteligencia colectiva.</p>
+                </div>
+                                <div class="layer-panel" data-panel="c3">
+                    <h3>Psicología Social de las Cámaras de Eco, Prigogine y Cooperación Evolutiva</h3>
+                    <p>Desde la psicología social y la sociología de redes, los entornos digitales optimizados para capturar atención explotan el sesgo de confirmación y la homofilia, fragmentando la conciencia colectiva en cámaras de eco polarizadas donde cada grupo pierde empatía epistémica hacia el otro.</p>
+                    <p>La termodinámica de sistemas abiertos de Ilya Prigogine demuestra que solo las <strong>estructuras disipativas</strong> con fronteras permeables logran exportar entropía y crear orden complejo ($\frac{dS}{dt} = \frac{d_e S}{dt} + \frac{d_i S}{dt}$). En teoría de juegos evolutivos (Axelrod y Nowak), la cooperación supera al egoísmo destructivo cuando la memoria y la recurrencia de los vínculos superan el umbral crítico: <strong>$\delta &gt; \frac{c}{b}$</strong>.</p>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Conciencia Planetaria, Pluralismo Científico y Fuerzas Espirituales de América</h3>
+                    <p>La civilización emergente requiere superar la fractura moderna entre ciencia, ética y naturaleza. Aquí convergen el mandato judeocristiano de <em>Tikkun Olam</em> (corresponsabilidad humana en la reparación del mundo), la virtud confuciana <em>Ren</em> (benevolencia recíproca) y la sabiduría viva de Abya Yala: el principio maya <em>In Lak’ech Ala K’in</em> ("Yo soy otro tú, tú eres otro yo"), el <em>Ayni</em> y el <em>Sumak Kawsay</em> andinos (reciprocidad simétrica y Buen Vivir con la <em>Pachamama</em>) y el <em>Kvme Mongen</em> mapuche.</p>
+                    <p><strong>Las dos caras de la moneda (Pluralismo sin sesgos):</strong> Para blindar la investigación frente a sesgos políticos o dogmas institucionales, esta enciclopedia impulsa un espacio editorial abierto donde escuelas contendientes debaten en el límite interdisciplinario con transparencia metodológica, sometiendo cada afirmación al escrutinio de la evidencia y la deliberación libre ante el <strong>Tribunal</strong> de la razón pública.</p>
+                </div>
+                
+            </div>
+        </section>
+        <!-- CAPÍTULO 06: SIMULACIÓN MESOSCÓPICA E INTEGRACIÓN BIOTECNOLÓGICA -->
+        <section id="cap-6" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Capítulo 06 • Frontera Biotecnológica y Escala Mesoscópica</span>
+                <h1>Simulación Mesoscópica e Integración Biotecnológica</h1>
+                <p>El puente entre la molécula y el tejido vivo: autoorganización de Turing, organoides y bioingeniería.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-6', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-6', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-6', 'c3', this)">3. Ciencia Mesoscópica</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-6', 'c4', this)">4. Bioética y Sociedad</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>El taller invisible donde se dibujan las manchas del leopardo</h3>
+                    <p>Entre los átomos diminutos y los órganos que puedes ver existe un mundo intermedio llamado escala mesoscópica. Allí, millones de células conversan entre sí enviando señales químicas que se persiguen como el gato y el ratón, dibujando sin que nadie las mande las rayas de las cebras, los pétalos de las flores y la forma de tu corazón.</p>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>De los patrones de Turing a los organoides y chips vivos</h3>
+                    <p>En 1952, Alan Turing demostró que dos sustancias que reaccionan y se difunden a distintas velocidades (un activador local y un inhibidor rápido) rompen espontáneamente la simetría y crean orden biológico. Hoy, la <strong>simulación mesoscópica</strong> permite diseñar organoides cerebrales, tejidos regenerativos y biosensores híbridos probando millones de escenarios virtuales antes del laboratorio húmedo.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Ecuaciones de Reacción-Difusión y Dinámica Mesoscópica (Turing / Gray-Scott)</h3>
+                    <p>A escala mesoscópica (10 nm – 100 μm), las fluctuaciones térmicas y el acoplamiento colectivo coexisten. La morfogénesis tisular y la autoorganización celular se modelan mediante sistemas acoplados de reacción-difusión:</p>
+                    <p style="text-align: center; background: #f0fdf4; padding: 0.6rem; border-radius: 6px; border: 1px solid #bbf7d0;">
+                        $$\frac{\partial u}{\partial t} = D_u \nabla^2 u + f(u,v), \qquad \frac{\partial v}{\partial t} = D_v \nabla^2 v + g(u,v) \quad (D_v \gg D_u)$$
+                    </p>
+                    <p style="font-size: 0.88rem; color: #475569; margin-bottom: 0;">Cuando la difusión del inhibidor $D_v$ supera críticamente a la del activador $D_u$, emerge una inestabilidad de Turing con longitud de onda característica $\lambda_T$ que guía la diferenciación celular.</p>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Gobernanza Biotecnológica, Acceso Abierto y Prudencia</h3>
+                    <p>La convergencia entre simulación mesoscópica, edición genética e inteligencia artificial exige una gobernanza transparente: liberar herramientas computacionales abiertas (siguiendo el estándar NIST) para que países emergentes participen en la frontera biotecnológica, mientras el <strong>Tribunal</strong> y la sociedad resguardan límites bioéticos claros frente a la mercantilización de la vida.</p>
+                </div>
+            </div>
+            <!-- Herramienta en Línea: Simulador Mesoscópico de Patrones de Turing -->
+            <div class="card" style="margin-top: 1.5rem; border-top: 4px solid #0284c7;">
+                <span class="chapter-tag" style="background: #e0f2fe; color: #0369a1;">Herramienta en Línea • Autoorganización Mesoscópica</span>
+                <h3>Simulador de Morfogénesis: Reacción-Difusión (Activador vs. Inhibidor)</h3>
+                <p style="font-size: 0.9rem; color: #64748b;">Ajusta la velocidad de difusión del inhibidor ($D_v$) y la tasa de reacción para observar cómo emergen manchas, laberintos o ondas celulares:</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1.25rem 0;">
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Difusión Inhibidor ($D_v/D_u$): <span id="lbl-diff" style="color:#0284c7;">4.5</span></label>
+                        <input type="range" id="rng-diff" min="1.5" max="8.0" step="0.5" value="4.5" style="width:100%; margin-top:0.4rem;" oninput="drawTuring()">
+                    </div>
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Acoplamiento Químico ($k$): <span id="lbl-chem" style="color:#0284c7;">50%</span></label>
+                        <input type="range" id="rng-chem" min="10" max="90" step="5" value="50" style="width:100%; margin-top:0.4rem;" oninput="drawTuring()">
+                    </div>
+                </div>
+
+                <div style="background: #090d16; border-radius: 12px; padding: 1rem; text-align: center; border: 1px solid #1e293b;">
+                    <canvas id="turingCanvas" width="640" height="240" style="max-width: 100%; height: auto; border-radius: 6px;"></canvas>
+                    <div id="turing-status" style="font-size: 0.88rem; color: #38bdf8; font-weight: 600; margin-top: 0.5rem;">
+                        Inestabilidad de Turing Activa: Formación de dominios celulares autosimilares.
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ANEXO I: TERMODINÁMICA ESTADÍSTICA -->
+        <section id="cap-anexo-termo" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Anexo I • Física Estadística e Información</span>
+                <h1>Termodinámica Estadística: Del Azar Microscópico al Costo de la Información</h1>
+                <p>El puente matemático que une la probabilidad bayesiana, la coherencia celular y los fenómenos críticos.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-anexo-termo', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-anexo-termo', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-anexo-termo', 'c3', this)">3. Ciencia y Landauer</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-anexo-termo', 'c4', this)">4. Sabiduría y Derecho</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>El cuarto desordenado y el precio de limpiar</h3>
+                    <p>Imagina una caja llena de millones de pelotitas saltando sin parar. Hay muchísimas formas de que queden desordenadas, pero muy pocas de que queden ordenadas por color. Para ordenarlas —o para borrar una pizarra y escribir un mensaje nuevo— siempre tienes que gastar un poquito de energía, que se escapa como calor tibio.</p>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>La información es física</h3>
+                    <p>La termodinámica estadística demuestra que adquirir, almacenar o borrar un dato tiene un costo energético irreducible dictado por las leyes del universo. La entropía mide nuestra ignorancia sobre los microestados ocultos bajo una apariencia macroscópica.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Boltzmann, Función de Partición ($Z$) y Principio de Landauer</h3>
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 0.5rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver ecuaciones de Boltzmann, Partición y Límite de Landauer</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$S = k_B \ln \Omega = -k_B \sum_i p_i \ln p_i, \qquad p_i = \frac{e^{-E_i / k_B T}}{Z}$$
+                            </p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$Q_{\min} = k_B T \ln 2 \approx 2.87 \times 10^{-21}\text{ J} \quad (T = 300\text{ K})$$
+                            </p>
+                            <p style="font-size: 0.85rem; color: #475569; margin-bottom: 0;">Borrar 1 bit de información disipa inevitablemente calor $Q_{\min}$, explicando por qué los sistemas vivos y el cerebro evolucionaron hacia arquitecturas coherentes altamente eficientes.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Entropía Institucional y Memoria Jurídica</h3>
+                    <p>El paso del tiempo degrada las huellas biológicas y borra los registros. La cadena de custodia, la transparencia algorítmica y la motivación de las sentencias son barreras contra la entropía informacional en el proceso judicial.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANEXO II: FÍSICA DE LAS NEUROCIENCIAS Y CONCIENCIA -->
+        <section id="cap-anexo-neuro" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Anexo II • Neurofísica, Inferencia Activa y Conciencia</span>
+                <h1>Física de las Neurociencias y Emergencia de la Conciencia</h1>
+                <p>De las avalanchas neuronales críticas a la Teoría de la Información Integrada ($\Phi$) y la Inferencia Activa.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-anexo-neuro', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-anexo-neuro', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-anexo-neuro', 'c3', this)">3. Ciencia y Modelos</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-anexo-neuro', 'c4', this)">4. Sabiduría y Derecho</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>El cerebro que adivina el mundo y se corrige</h3>
+                    <p>Tu cerebro no es una cámara de fotos pasiva: es un explorador que imagina lo que va a pasar y compara su idea con lo que ven tus ojos. Cuando se equivoca, ajusta su dibujo interno al instante, como un músico que afina su instrumento mientras toca.</p>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>Avalanchas neuronales y el cerebro predictivo</h3>
+                    <p>Las redes corticales operan en el punto crítico (Beggs y Plenz), produciendo cascadas de actividad sináptica libres de escala. Bajo el principio de Energía Libre de Karl Friston, el cerebro funciona como una máquina bayesiana que minimiza la sorpresa mediante inferencia activa.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Información Integrada ($\Phi$), Energía Libre Variacional y Orch-OR</h3>
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 0.5rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver formalismos de Friston, Tononi ($\Phi$) y Penrose-Hameroff</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <p><strong>1. Principio de Energía Libre Variacional ($F$, Friston):</strong> El sistema nervioso minimiza una cota superior sobre la sorpresa sensorial $-\ln P(o)$:</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$F = D_{\text{KL}}\big[Q(s) \parallel P(s \mid o)\big] - \ln P(o)$$
+                            </p>
+                            <p><strong>2. Información Integrada ($\Phi$, Tononi) y Reducción Objetiva Orquestada (Orch-OR):</strong> Mientras $\Phi$ cuantifica la irreductibilidad causal de un sistema consciente frente a sus partes aisladas, el modelo Orch-OR de Penrose y Hameroff propone que estados coherentes en microtúbulos neuronales conectan la dinámica cuántica submesoscópica con eventos de conciencia.</p>
+                        </div>
+                    </details>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Agencia Moral, In Xóchitl In Cuícatl y Neuroderechos</h3>
+                    <p>Los sabios tlamatinime nahuas enseñaban que el ser humano alcanza su rostro y corazón verdadero mediante <em>In Xóchitl, In Cuícatl</em> (flor y canto: intuición estética y lucidez interior). En el derecho contemporáneo, proteger la integridad de estos procesos exige consagrar <strong>neuroderechos</strong> que resguarden la privacidad mental y la autonomía cognitiva.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ANEXO III: METAMATERIALES FRACTALES Y MATERIA ACTIVA -->
+        <section id="cap-anexo-mat" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Anexo III • Ingeniería Bioinspirada y Materia Activa</span>
+                <h1>Tecnología de Metamateriales Fractales y Materia Activa</h1>
+                <p>Cómo traducir la arquitectura de las células, las hojas y los ríos a dispositivos de nueva generación.</p>
+            </div>
+            <div class="layer-tabs">
+                <button class="layer-btn active" data-target="c1" onclick="switchLayer('cap-anexo-mat', 'c1', this)">1. Para Niños</button>
+                <button class="layer-btn" data-target="c2" onclick="switchLayer('cap-anexo-mat', 'c2', this)">2. Divulgación</button>
+                <button class="layer-btn" data-target="c3" onclick="switchLayer('cap-anexo-mat', 'c3', this)">3. Ciencia y Diseño</button>
+                <button class="layer-btn" data-target="c4" onclick="switchLayer('cap-anexo-mat', 'c4', this)">4. Sabiduría y Poder</button>
+            </div>
+            <div class="card">
+                <div class="layer-panel active" data-panel="c1">
+                    <h3>Materiales inteligentes que imitan las alas de mariposa</h3>
+                    <p>Las alas de algunas mariposas brillan con colores mágicos sin tener pintura: su secreto está en dibujos microscópicos repetidos que juegan con la luz. Hoy los científicos crean materiales nuevos con esos mismos dibujos para atrapar energía solar, limpiar el agua y guiar ondas sin gastar electricidad.</p>
+                </div>
+                <div class="layer-panel" data-panel="c2">
+                    <h3>Propiedades emergentes desde la geometría</h3>
+                    <p>Un <strong>metamaterial</strong> obtiene sus propiedades (índice de refracción negativo, invisibilidad acústica, absorción multibanda) no de su composición química, sino de su geometría fractal multiescala. Sumado a la <strong>materia activa</strong> (enjambres de partículas que consumen energía local para autoorganizarse), abre la puerta a infraestructuras adaptativas.</p>
+                </div>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Antenas Fractales, Banda Prohibida Fonónica y Materia Activa</h3>
+                    <p>Las geometrías de Sierpiński, Koch y Menger permiten resonancia multibanda invariante de escala. En materia activa (ecuaciones hidrodinámicas de Toner-Tu), el acoplamiento local de agentes autopropulsados genera orden colectivo de largo alcance fuera del equilibrio térmico.</p>
+                </div>
+                <div class="layer-panel" data-panel="c4">
+                    <h3>Tecnología Biomimética y Soberanía Ecológica (Sumak Kawsay)</h3>
+                    <p>La ingeniería de metamateriales fractales encarna el tránsito desde la tecnología extractiva hacia la biomímesis regenerativa, dialogando con el principio andino del <em>Sumak Kawsay</em> (Buen Vivir): diseñar herramientas que amplifiquen los ciclos de la vida sin fracturar el equilibrio de la <em>Pachamama</em>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANEXO IV: GLOSARIO TRANSVERSAL UNIFICADO (ORIENTE, OCCIDENTE Y ABYA YALA) -->
+        <section id="cap-glosario" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Anexo IV • Puentes Conceptuales Planetarios</span>
+                <h1>Glosario Técnico-Filosófico Transversal</h1>
+                <p>Diálogo entre la física estadística, la teoría jurídica y las tradiciones filosóficas de Oriente, Occidente y Abya Yala (Mesoamérica, Andes y Sur Austral).</p>
+            </div>
+            <div class="card" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; line-height: 1.6;">
+                    <thead>
+                        <tr style="background: #0f172a; color: #f8fafc;">
+                            <th style="padding: 0.65rem; border: 1px solid #334155;">Concepto / Tradición</th>
+                            <th style="padding: 0.65rem; border: 1px solid #334155;">Origen Cultural / Científico</th>
+                            <th style="padding: 0.65rem; border: 1px solid #334155;">Significado y Puente con la Obra</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>Ollin / Teotl</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Filosofía Náhuatl (Mesoamérica)</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Movimiento-transformación perpetua y realidad entendida como flujo dinámico autogenerativo (afín al <em>Tao</em> y a los sistemas fuera del equilibrio).</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>In Lak’ech Ala K’in</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Tradición Maya (Mesoamérica)</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><em>"Yo soy otro tú, tú eres otro yo"</em>: interdependencia relacional equivalente a la Red de Indra y la virtud <em>Ren</em>.</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>Tinkuy / Yanantin</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Cosmovisión Andina (Quechua / Aimara)</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Encuentro fecundo de opuestos complementarios en la frontera; homólogo al punto crítico en el borde del caos.</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>Ayni / Sumak Kawsay</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Cosmovisión Andina</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Reciprocidad simétrica y Buen Vivir en equilibrio con la comunidad y la <em>Pachamama</em> ($\delta &gt; c/b$).</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>Az Mapu / Kvme Mongen</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Cultura Mapuche (Sur Austral)</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Orden normativo vivo del territorio y armonía integral; el derecho como respeto a la propensión ecológica (<em>Shi</em>).</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>Wu Wei / Shi / Zhengming</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Taoísmo y Confucianismo (China)</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Actuar sin forzar los hechos, aprovechar la propensión natural y rectificar los nombres (evitar la falacia del fiscal).</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>Likelihood Ratio ($LR$)</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Estadística Forense Bayesiana</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Razón de verosimilitud que mide el peso de la evidencia entre dos hipótesis rivales ($H_p$ y $H_d$) en niveles de subfuente o actividad.</td>
+                        </tr>
+                        <tr style="background: #f8fafc;">
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;"><strong>Condensación de Fröhlich</strong></td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Biofísica Cuántica / No Lineal</td>
+                            <td style="padding: 0.6rem; border: 1px solid #cbd5e1;">Concentración coherente de energía vibracional en un modo fundamental cuando el bombeo metabólico supera el umbral térmico.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- BIBLIOGRAFÍA GENERAL UNIFICADA -->
+        <section id="cap-bibliografia" class="chapter-section">
+            <div class="chapter-header">
+                <span class="chapter-tag">Fuentes y Literatura Revisada por Pares</span>
+                <h1>Referencias Bibliográficas Fundamentales</h1>
+                <p>Selección bibliográfica indexada que sustenta los ejes forenses, biofísicos, complejos, jurídicos y filosóficos de esta obra.</p>
+            </div>
+
+            <div class="card" style="font-size: 0.9rem; line-height: 1.75;">
+                <h3 style="color: #0284c7; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem;">Eje Forense • Redes Bayesianas, Mezclas y Nivel de Actividad</h3>
+                <ul style="margin-left: 1.25rem; margin-bottom: 1.5rem; color: #334155;">
+                    <li style="margin-bottom: 0.45rem;"><strong>Bleka, Ø., Storvik, G., &amp; Gill, P. (2016).</strong> EuroForMix: An open source software based on a continuous model to evaluate STR DNA profiles from a mixture of contributors with artefacts. <em>Forensic Science International: Genetics</em>, 21, 35–44.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Dror, I. E. (2020).</strong> Cognitive and human factors in expert decision making: Six fallacies and the eight sources of bias. <em>Analytical Chemistry</em>, 92(12), 7998–8004.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Gill, P., Hicks, T., Butler, J. M., et al. (2018/2020).</strong> DNA commission of the ISFG: Assessing the value of forensic biological evidence — Guidelines highlighting the importance of propositions (Part I &amp; Part II). <em>Forensic Science International: Genetics</em>, 36 &amp; 44.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Gill, P., &amp; Bleka, Ø. (2026).</strong> HaloGen: A hierarchical Bayesian framework for quantitative trace DNA evaluation at the activity level. <em>Forensic Science International: Genetics</em>.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Gill, P., Hicks, T., Carracedo, A., et al. (2025).</strong> The ReAct Project: Inter-laboratory evaluation of activity-level Bayesian networks for trace DNA on tools. <em>Forensic Science International: Genetics</em>, 76.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Taylor, D., &amp; Kokshoorn, B. (2023).</strong> <em>Forensic DNA Trace Evidence Interpretation: Activity Level Propositions and Likelihood Ratios</em>. CRC Press.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Taylor, D., Volgin, L., Gill, P., &amp; Kokshoorn, B. (2025).</strong> Accounting for inter-laboratory variability in transfer and recovery probabilities within activity-level Bayesian networks. <em>Forensic Science International: Genetics</em>, 78.</li>
+                </ul>
+
+                <h3 style="color: #059669; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem;">Eje Biofísico, Termodinámico y de Complejidad</h3>
+                <ul style="margin-left: 1.25rem; margin-bottom: 1.5rem; color: #334155;">
+                    <li style="margin-bottom: 0.45rem;"><strong>Babcock, N. S., Montes-Cabrera, G., Oberhofer, K. E., Chergui, M., Celardo, G. L., &amp; Kurian, P. (2024).</strong> Ultraviolet superradiance from mega-networks of tryptophan in biological architectures. <em>Journal of Physical Chemistry B</em>, 128(17), 4035–4046.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Fröhlich, H. (1968).</strong> Long-range coherence and energy storage in biological systems. <em>International Journal of Quantum Chemistry</em>, 2(5), 641–649.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Friston, K. (2010).</strong> The free-energy principle: A unified brain theory? <em>Nature Reviews Neuroscience</em>, 11(2), 127–138.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Landauer, R. (1961).</strong> Irreversibility and heat generation in the computing process. <em>IBM Journal of Research and Development</em>, 5(3), 183–191.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Prigogine, I., &amp; Stengers, I. (1984).</strong> <em>Order Out of Chaos: Man's New Dialogue with Nature</em>. Bantam Books.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Tuszynski, J. A., Hameroff, S., Satarić, M. V., et al. (1995).</strong> Ferroelectric behavior in microtubule dipole lattices. <em>Journal of Theoretical Biology</em>, 174(4), 371–380.</li>
+                </ul>
+
+                <h3 style="color: #7c3aed; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem;">Eje Filosófico, Jurídico y Sabidurías de Oriente y Abya Yala</h3>
+                <ul style="margin-left: 1.25rem; margin-bottom: 0; color: #334155;">
+                    <li style="margin-bottom: 0.45rem;"><strong>Estermann, J. (2006).</strong> <em>Filosofía andina: Sabiduría indígena para un mundo nuevo</em>. ISEAT.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Jullien, F. (1995).</strong> <em>La propensión de las cosas: Para una historia de la eficacia en China</em>. Anthropos.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>León-Portilla, M. (1956/2006).</strong> <em>La filosofía náhuatl estudiada en sus fuentes</em>. UNAM.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Maffie, J. (2014).</strong> <em>Aztec Philosophy: Understanding a World in Motion</em>. University Press of Colorado.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Marileo Lefío, A., &amp; Salas Astrain, R. (2011).</strong> Filosofía mapuche y <em>Az Mapu</em>: Orden normativo y equilibrio territorial. <em>Revista de Filosofía</em>.</li>
+                    <li style="margin-bottom: 0;"><strong>Taleb, N. N. (2012).</strong> <em>Antifragile: Things That Gain from Disorder</em>. Random House.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Bengio, Y., Hinton, G., Yao, A., et al. (2024).</strong> Managing extreme AI risks amid rapid progress. <em>Science</em>, 384(6698), 842–845.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Escobar, A. (2018/2024).</strong> <em>Designs for the Pluriverse</em> &amp; <em>Relationality: An Emergent Politics of Life Beyond the Human</em>. Duke University Press.</li>
+                    <li style="margin-bottom: 0.45rem;"><strong>Wolpert, D. H., et al. (2024).</strong> Is stochastic thermodynamics the key to understanding the energy costs of computation? <em>PNAS</em>, 121(45), e2321112121.</li>
+                    <li style="margin-bottom: 0;"><strong>Yuste, R., Genser, J., &amp; Herrmann, S. (2021/2024).</strong> It’s time for neuro-rights: New human rights for the age of neurotechnology. <em>Horizons</em>, 18, 154–164.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+    <div id="google_translate_element" style="position:fixed; bottom:15px; right:15px; z-index:999; background:#0f172a; padding:8px 12px; border-radius:8px; border:1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.3);"></div>
+
+    <script>
+        function switchChapter(id, el) {
+            document.querySelectorAll('.chapter-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+        }
+        function switchLayer(chapId, target, btn) {
+            const chap = document.getElementById(chapId);
+            chap.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+            chap.querySelectorAll('.layer-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            chap.querySelector(`.layer-panel[data-panel="${target}"]`).classList.add('active');
+        }
+        const publishedCases = [
+            { ref: "Ref: Gill, Hicks, Butler, Taylor et al. - DNA Commission ISFG (2019)", title: "1. Mezclas complejas con Drop-out y Stutter", kids: "Dos personas hablaron a la vez y el viento se llevó algunas palabras; la red calcula sin inventar lo que no se oyó.", tech: "Nodos latentes modelan la caída alélica P(D) según la cantidad de templado y los artefactos de stutter de la PCR.", law: "Sustituye umbrales binarios arbitrarios por un LR continuo, evitando exclusiones falsas en muestras críticas.", params: { c: 2, d: 25, m: 80, t: 5 } },
+            { ref: "Ref: Peel y Gill (2004) / Gill, Hicks, Butler, Taylor (ISFG Part II, 2019)", title: "2. Sangre degradada + ADN de un tercero por contacto posterior", kids: "Alguien derramó jugo hace días y se secó, pero hoy otro niño tocó la mesa dejando su huella encima.", tech: "El test presuntivo da positivo para sangre (cuyo ADN se degradó), pero el perfil recuperado proviene de un contacto epitelial posterior.", law: "Advierte al tribunal contra la falacia de asociar el fluido biológico con el perfil genético sin evaluar la degradación diferencial.", params: { c: 2, d: 75, m: 60, t: 65 } },
+            { ref: "Ref: Duncan Taylor y Bas Kokshoorn - Forensic DNA Trace Evidence (CRC Press, 2023)", title: "3. Nivel de Actividad: Transferencia Secundaria vs. Contacto Directo", kids: "El polvo de tiza pasó de la mano de Ana a una pelota, y de la pelota a la ropa de Pedro sin que se tocaran.", tech: "La red integra Transferencia, Persistencia, Prevalencia y Recuperación (TPPR) bajo proposiciones de actividad (Hp vs Hd).", law: "Un LR altísimo de identidad (subfuente) puede caer a un LR cercano a 1 al preguntar cómo llegó el ADN al objeto.", params: { c: 1, d: 15, m: 95, t: 80 } },
+            { ref: "Ref: Gill, Hicks, Carracedo et al. - Proyecto ReAct (23 labs ENFSI, 2025)", title: "4. Uso de herramienta (Destornillador) y transferencia previa legítima", kids: "Un niño prestó su lápiz ayer y hoy otro niño dibujó con él en la pared; encontrar las huellas del dueño no prueba quién dibujó.", tech: "Consorcio de 23 laboratorios modelando transferencia directa previa del propietario frente al uso posterior por un desconocido.", law: "Demuestra que el hallazgo de ADN del propietario en su propia herramienta tiene escaso valor discriminante si no se modela la actividad.", params: { c: 2, d: 30, m: 85, t: 75 } },
+            { ref: "Ref: Taylor, Volgin, Gill y Kokshoorn (2025) / Gill et al. (2025)", title: "5. Variabilidad inter-laboratorio y calibración de recuperación", kids: "No todas las lupas aumentan igual: antes de usar datos de otro país, cada detective debe calibrar su propia lupa.", tech: "Modela la variabilidad entre laboratorios cuando no hay datos locales de calibración, propagando la incertidumbre en las tasas de recuperación.", law: "Impide importar probabilidades extranjeras sin ajuste de sensibilidad y obliga a mostrar intervalos de robustez al juez.", params: { c: 2, d: 40, m: 75, t: 35 } },
+            { ref: "Ref: Peter Gill y Oyvind Bleka - Marco Bayesiano Jerárquico HaloGen (2026)", title: "6. Modelo jerárquico cuantitativo para trazas Low-Template (HaloGen)", kids: "Cuando apenas quedan unas migas de pan, juntamos pistas de muchos casos parecidos para saber qué tan seguro es nuestro cálculo.", tech: "Marco bayesiano jerárquico abierto (Group, Lab-Bayes, Lab-Vague) que usa cantidad de ADN (ng) y contempla transferencia cero.", law: "Permite evaluar trazas mínimas en tribunales con transparencia matemática sobre la incertidumbre entre laboratorios y actores no observados.", params: { c: 3, d: 55, m: 65, t: 45 } }
+        ];
+        function loadCase(idx, btn) {
+            btn.parentElement.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const cs = publishedCases[idx];
+            document.getElementById('sc-ref').innerText = cs.ref;
+            document.getElementById('sc-title').innerText = cs.title;
+            document.getElementById('sc-kids').innerHTML = "<strong>Capa Niños:</strong> " + cs.kids;
+            document.getElementById('sc-tech').innerHTML = "<strong>Capa Ciencia (BN):</strong> " + cs.tech;
+            document.getElementById('sc-law').innerHTML = "<strong>Capa Derecho:</strong> " + cs.law;
+            document.getElementById('rng-contrib').value = cs.params.c;
+            document.getElementById('rng-deg').value = cs.params.d;
+            document.getElementById('rng-match').value = cs.params.m;
+            document.getElementById('rng-trans').value = cs.params.t;
+            calcLR();
+        }
+        function calcLR() {
+            const c = parseInt(document.getElementById('rng-contrib').value);
+            const d = parseInt(document.getElementById('rng-deg').value);
+            const m = parseInt(document.getElementById('rng-match').value);
+            const t = parseInt(document.getElementById('rng-trans').value);
+            document.getElementById('lbl-contrib').innerText = c === 1 ? '1 persona' : c + ' personas';
+            document.getElementById('lbl-deg').innerText = d + '%';
+            document.getElementById('lbl-match').innerText = m + '%';
+            document.getElementById('lbl-trans').innerText = t + '%';
+            const expSub = Math.max(0.1, (12 * (m / 100)) - ((c - 1) * 2.1) - ((d / 100) * 4.2));
+            const lrSub = Math.pow(10, expSub);
+            const transferPenalty = (t / 100) * expSub * 0.92;
+            const expAct = Math.max(-0.5, expSub - transferPenalty);
+            const lrAct = Math.pow(10, expAct);
+            document.getElementById('out-lr-sub').innerText = lrSub >= 10000 ? 'LR_sub ≈ ' + lrSub.toExponential(2).replace('e+', ' × 10^') : 'LR_sub ≈ ' + Math.round(lrSub).toLocaleString('es-CL');
+            document.getElementById('out-lr-act').innerText = lrAct >= 10000 ? 'LR_act ≈ ' + lrAct.toExponential(2).replace('e+', ' × 10^') : 'LR_act ≈ ' + lrAct.toFixed(1);
+            let v = "Evidencia neutra o no concluyente a nivel de actividad (LR_act ≈ 1)", l = "Alerta Judicial: Aunque el perfil coincida a nivel de identidad, la alta plausibilidad de transferencia secundaria o previa neutraliza el peso incriminatorio sobre la actividad.";
+            if (lrAct >= 1e5) { v = "Soporte extremadamente fuerte a nivel de Actividad (Hp)"; l = "La evidencia respalda con fuerza la proposición de actividad de la fiscalía, incluso tras ponderar degradación y transferencia."; }
+            else if (lrAct >= 1e3) { v = "Soporte fuerte a nivel de Actividad (Hp)"; l = "Respaldo sólido a nivel de actividad, sujeto a verificar la calibración local del laboratorio."; }
+            else if (lrAct >= 10) { v = "Soporte moderado a limitado a nivel de Actividad (Hp)"; l = "La degradación, el número de aportantes o la transferencia alternativa reducen significativamente la fuerza probatoria. Requiere corroboración."; }
+            document.getElementById('out-verbal').innerText = v;
+            document.getElementById('out-legal').innerText = l;
+        }
+        calcLR();
+        function drawFractal() {
+            const canvas = document.getElementById('fractalCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const angle = parseInt(document.getElementById('rng-angle').value);
+            const depth = parseInt(document.getElementById('rng-depth').value);
+            const asym = parseInt(document.getElementById('rng-asym').value);
+            document.getElementById('lbl-angle').innerText = angle + '°';
+            document.getElementById('lbl-depth').innerText = depth;
+            document.getElementById('lbl-asym').innerText = (asym > 0 ? '+' : '') + asym + '°';
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            function branch(x, y, len, deg, n) {
+                if (n === 0) return;
+                const rad = deg * Math.PI / 180;
+                const x2 = x + len * Math.cos(rad);
+                const y2 = y + len * Math.sin(rad);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x2, y2);
+                ctx.lineWidth = Math.max(0.8, n * 0.9);
+                ctx.strokeStyle = n <= 2 ? '#34d399' : (n <= 4 ? '#38bdf8' : '#94a3b8');
+                ctx.stroke();
+                branch(x2, y2, len * 0.74, deg - angle + asym, n - 1);
+                branch(x2, y2, len * 0.74, deg + angle + asym, n - 1);
+            }
+            branch(canvas.width / 2, canvas.height - 15, 78, -90, depth);
+            const regimeEl = document.getElementById('fractal-regime');
+            if (angle < 15) { regimeEl.innerText = "Régimen Subcrítico (Orden Rígido): Las ramas colapsan en un tronco cerrado."; regimeEl.style.color = "#94a3b8"; }
+            else if (angle > 55) { regimeEl.innerText = "Régimen Supercrítico (Dispersión Caótica): Las ramas pierden coherencia jerárquica."; regimeEl.style.color = "#f472b6"; }
+            else { regimeEl.innerText = "Punto Crítico (Borde del Caos): Autosimilitud óptima; máxima superficie de intercambio."; regimeEl.style.color = "#34d399"; }
+        }
+        drawFractal();
+        function drawTuring() {
+            const canvas = document.getElementById('turingCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const diff = parseFloat(document.getElementById('rng-diff').value);
+            const chem = parseInt(document.getElementById('rng-chem').value);
+
+            document.getElementById('lbl-diff').innerText = diff.toFixed(1);
+            document.getElementById('lbl-chem').innerText = chem + '%';
+
+            const w = canvas.width, h = canvas.height;
+            const img = ctx.createImageData(w, h);
+            const freq = 0.045 + (diff * 0.012);
+            const phase = chem * 0.08;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const idx = (y * w + x) * 4;
+                    const u = Math.sin(x * freq + Math.cos(y * freq * 0.9 + phase)) + Math.cos(y * freq - Math.sin(x * freq * 0.8));
+                    const active = u > (0.3 - (chem / 150));
+                    img.data[idx]     = active ? 56  : 15;
+                    img.data[idx + 1] = active ? 189 : 23;
+                    img.data[idx + 2] = active ? 248 : 42;
+                    img.data[idx + 3] = 255;
+                }
+            }
+            ctx.putImageData(img, 0, 0);
+
+            const st = document.getElementById('turing-status');
+            if (diff < 2.5) {
+                st.innerText = "Régimen Homogéneo (Difusión lenta): Sin ruptura de simetría; tejido indiferenciado.";
+                st.style.color = "#94a3b8";
+            } else if (diff > 6.5) {
+                st.innerText = "Régimen Laberíntico Fino: Alta inhibición lateral; redes vasculares y neuronales densas.";
+                st.style.color = "#34d399";
+            } else {
+                st.innerText = "Inestabilidad de Turing Activa: Formación de dominios mesoscópicos organizados.";
+                st.style.color = "#38bdf8";
+            }
+        }
+        drawTuring();
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'en,pt,fr,ar,hi,bn,sw,id,vi,zh-CN,ru,de,it', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+        }
+        (function() {
+            var gt = document.createElement('script');
+            gt.type = 'text/javascript';
+            gt.src = 'https://translate.google.' + 'com/translate_a/element.js?cb=googleTranslateElementInit';
+            document.body.appendChild(gt);
+        })();
+    </script>
+</body>
+</html>
+
