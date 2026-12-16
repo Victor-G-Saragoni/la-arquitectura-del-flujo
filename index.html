@@ -639,6 +639,69 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
                     </div>
                 </div>
             </div>
+            <!-- Herramienta 2: Separación de Fases Líquido-Líquido (LLPS) -->
+            <div class="card" style="margin-top: 1.5rem; border-top: 4px solid #d97706;">
+                <span class="chapter-tag" style="background: #fef3c7; color: #b45309;">Biofísica Mesoscópica • Organelos sin Membrana (LLPS)</span>
+                <h3>Simulador de Separación Líquido-Líquido (Condensado 1 vs. Condensado 2)</h3>
+                <p style="font-size: 0.9rem; color: #64748b;">Ajusta la afinidad molecular ($\chi$ de Flory-Huggins) y la concentración para ver cómo una mezcla homogénea se separa espontáneamente en dos condensados líquidos coexistentes:</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1.25rem 0;">
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Interacción ($\chi$): <span id="lbl-chi" style="color:#d97706;">2.8</span></label>
+                        <input type="range" id="rng-chi" min="1.0" max="4.5" step="0.1" value="2.8" style="width:100%; margin-top:0.4rem;" oninput="drawLLPS()">
+                    </div>
+                    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+                        <label style="font-weight:600; font-size:0.82rem;">Fracción Condensado 2: <span id="lbl-phi" style="color:#d97706;">35%</span></label>
+                        <input type="range" id="rng-phi" min="15" max="65" step="5" value="35" style="width:100%; margin-top:0.4rem;" oninput="drawLLPS()">
+                    </div>
+                </div>
+
+                <div style="background: #090d16; border-radius: 12px; padding: 1rem; text-align: center; border: 1px solid #1e293b;">
+                    <canvas id="llpsCanvas" width="640" height="220" style="max-width: 100%; height: auto; border-radius: 6px;"></canvas>
+                    <div id="llps-status" style="font-size: 0.88rem; color: #fbbf24; font-weight: 600; margin-top: 0.5rem;">
+                        Descomposición Espinodal Activa: Coexistencia de Condensado 1 (Matriz) y Condensado 2 (Gotas).
+                    </div>
+                </div>
+            </div>
+            <!-- Herramienta 3: Microscopía Mesoscópica Forense (Fagocitosis e Hinchazón Osmótica) -->
+            <!-- Herramienta 3: Microscopía Mesoscópica Forense (Fagocitosis y Espectro de Degradación) -->
+            <div class="card" style="margin-top: 1.5rem; border-top: 4px solid #ea580c;">
+                <span class="chapter-tag" style="background: #ffedd5; color: #9a3412;">Microscopía Forense • Dinámica Osmótica y Degradación (ISFG)</span>
+                <h3>Simulador Mesoscópico: Espectro de Degradación y Elongación Espermática</h3>
+                <p style="font-size: 0.9rem; color: #64748b;">Compara un espermatozoide libre (izquierda) frente a uno fagocitado y sometido a tratamiento diferencial (derecha) en muestras complejas con tinción verde/roja:</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 1.25rem 0;">
+                    <div style="background:#fff7ed; padding:0.85rem; border-radius:8px; border:1px solid #fed7aa;">
+                        <label style="font-weight:600; font-size:0.82rem; color:#7c2d12;">Tiempo Fagocitosis: <span id="lbl-phago" style="color:#ea580c;">18 h</span></label>
+                        <input type="range" id="rng-phago" min="0" max="48" step="2" value="18" style="width:100%; margin-top:0.4rem;" oninput="drawSpermOsmosis()">
+                    </div>
+                    <div style="background:#fff7ed; padding:0.85rem; border-radius:8px; border:1px solid #fed7aa;">
+                        <label style="font-weight:600; font-size:0.82rem; color:#7c2d12;">Elongación / Tratamiento: <span id="lbl-osm" style="color:#ea580c;">6.0x largo</span></label>
+                        <input type="range" id="rng-osm" min="1.0" max="30.0" step="0.5" value="6.0" style="width:100%; margin-top:0.4rem;" oninput="drawSpermOsmosis()">
+                    </div>
+                    <div style="background:#fff7ed; padding:0.85rem; border-radius:8px; border:1px solid #fed7aa;">
+                        <label style="font-weight:600; font-size:0.82rem; color:#7c2d12;">Suciedad / Detritos Fondo: <span id="lbl-debris" style="color:#ea580c;">65%</span></label>
+                        <input type="range" id="rng-debris" min="10" max="95" step="5" value="65" style="width:100%; margin-top:0.4rem;" oninput="drawSpermOsmosis()">
+                    </div>
+                </div>
+
+                <div style="background: #14110f; border-radius: 12px; padding: 1rem; text-align: center; border: 1px solid #7c2d12;">
+                    <canvas id="spermCanvas" width="640" height="250" style="max-width: 100%; height: auto; border-radius: 6px;"></canvas>
+                    <div id="sperm-status" style="font-size: 0.88rem; color: #fb923c; font-weight: 600; margin-top: 0.5rem;">
+                        Espectro de Degradación Activo: Elongación de cromatina (6.0x largo) y pérdida flagelar.
+                    </div>
+                </div>
+
+                <div style="margin-top: 1rem; padding: 0.95rem; background: #fff7ed; border-left: 4px solid #ea580c; border-radius: 6px; font-size: 0.84rem; color: #334155; text-align: left;">
+                    <strong style="color: #9a3412; display: block; margin-bottom: 0.35rem;">Relevancia Pericial y Espectro de Degradación:</strong>
+                    En muestras vaginales tardías y rectales complejas, la fagocitosis sumada al estrés químico del tratamiento diferencial descondensa la red de protaminas, elongando la estela cromatínica hasta <strong>30x</strong>. Reconocer este espectro evita descartar como negativas placas que aún conservan ADN masculino valioso para el <strong>Tribunal</strong>.
+                </div>
+
+                <div style="margin-top: 1rem; padding: 1.1rem; background: #fef3c7; border-left: 4px solid #b45309; border-radius: 6px; font-size: 0.85rem; color: #1e293b; text-align: left; line-height: 1.65;">
+                    <strong style="color: #92400e; display: block; margin-bottom: 0.35rem;">Conclusión Técnica: No Linealidad Óptica y Necesidad de Inversión Tecnológica</strong>
+                    Al pasar de una cabeza compacta a una red de hidrogel cromatínico elongada (hasta 30x), la densidad óptica del colorante cae de forma no lineal, volviéndose casi indistinguible frente al fondo arcilloso de detritos y bacterias. Esto demuestra el límite físico de la microscopía óptica convencional y la urgencia de financiar estándares modernos de extracción diferencial automatizada y genotipado de alta sensibilidad.
+                </div>
+            </div>
         </section>
         <!-- ANEXO I: TERMODINÁMICA ESTADÍSTICA -->
         <section id="cap-anexo-termo" class="chapter-section">
@@ -683,7 +746,6 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
                 </div>
             </div>
         </section>
-
         <!-- ANEXO II: FÍSICA DE LAS NEUROCIENCIAS Y CONCIENCIA -->
         <section id="cap-anexo-neuro" class="chapter-section">
             <div class="chapter-header">
@@ -1006,6 +1068,134 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
             }
         }
         drawTuring();
+        function drawLLPS() {
+            const canvas = document.getElementById('llpsCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const chi = parseFloat(document.getElementById('rng-chi').value);
+            const phi = parseInt(document.getElementById('rng-phi').value);
+
+            document.getElementById('lbl-chi').innerText = chi.toFixed(1);
+            document.getElementById('lbl-phi').innerText = phi + '%';
+
+            const w = canvas.width, h = canvas.height;
+            ctx.fillStyle = '#0c4a6e';
+            ctx.fillRect(0, 0, w, h);
+
+            const st = document.getElementById('llps-status');
+            if (chi < 2.0) {
+                ctx.fillStyle = 'rgba(245, 158, 11, ' + (phi / 140) + ')';
+                ctx.fillRect(0, 0, w, h);
+                st.innerText = "Fase Mezclada Homogénea (χ < 2.0): La entropía domina; no hay formación de gotas.";
+                st.style.color = "#94a3b8";
+                return;
+            }
+
+            const numDrops = Math.floor((phi / 100) * 42);
+            const baseR = 8 + (chi - 2.0) * 9;
+            for (let i = 0; i < numDrops; i++) {
+                const x = ((i * 137.5) % (w - 40)) + 20;
+                const y = ((i * 89.3) % (h - 40)) + 20;
+                const r = baseR * (0.6 + ((i % 5) * 0.18));
+                const grad = ctx.createRadialGradient(x, y, r * 0.1, x, y, r);
+                grad.addColorStop(0, '#fcd34d');
+                grad.addColorStop(0.75, '#d97706');
+                grad.addColorStop(1, 'rgba(217, 119, 6, 0)');
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+            }
+            st.innerText = "Separación de Fases Activa (χ = " + chi.toFixed(1) + "): Condensado 2 (ámbar) nucleado en Condensado 1 (cian).";
+            st.style.color = "#fbbf24";
+        }
+        drawLLPS();
+        function drawSpermOsmosis() {
+            const canvas = document.getElementById('spermCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const hrs = parseInt(document.getElementById('rng-phago').value);
+            const osm = parseFloat(document.getElementById('rng-osm').value);
+            const debris = parseInt(document.getElementById('rng-debris').value);
+
+            document.getElementById('lbl-phago').innerText = hrs + ' h';
+            document.getElementById('lbl-osm').innerText = osm.toFixed(1) + 'x vol';
+            document.getElementById('lbl-debris').innerText = debris + '%';
+
+            const w = canvas.width, h = canvas.height;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, 0, w, h);
+
+            // Ruido de fondo (bacterias, detritos fecales/vaginales en verde/amarillo tenue)
+            const count = debris * 6;
+            for (let i = 0; i < count; i++) {
+                const dx = (i * 193) % w;
+                const dy = (i * 97) % h;
+                ctx.fillStyle = i % 3 === 0 ? 'rgba(74, 222, 128, 0.16)' : 'rgba(148, 163, 184, 0.14)';
+                ctx.beginPath();
+                ctx.arc(dx, dy, 1.5 + (i % 4), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Divisor central
+            ctx.strokeStyle = '#334155';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath(); ctx.moveTo(w / 2, 15); ctx.lineTo(w / 2, h - 15); ctx.stroke();
+            ctx.setLineDash([]);
+
+            // IZQUIERDA: Espermatozoide libre normal (tinción verde/roja)
+            const lx = 150, ly = 125;
+            ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(lx - 14, ly);
+            ctx.bezierCurveTo(lx - 45, ly - 18, lx - 75, ly + 18, lx - 105, ly - 5);
+            ctx.stroke();
+            ctx.fillStyle = '#4ade80';
+            ctx.beginPath(); ctx.ellipse(lx, ly, 14, 8, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath(); ctx.ellipse(lx - 4, ly, 8, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '12px sans-serif';
+            ctx.fillText('Control: Espermatozoide Libre (1.0x)', 65, 225);
+
+            // DERECHA: Macrófago + Espectro de degradación y elongación hasta 30x (Paleta Naranja -> Arcilla -> Terracota)
+            const rx = 480, ry = 122;
+            ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
+            ctx.strokeStyle = 'rgba(234, 88, 12, 0.75)'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(rx, ry, 78, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Núcleo arriñonado del macrófago en terracota intenso
+            ctx.fillStyle = 'rgba(194, 65, 12, 0.55)';
+            ctx.beginPath(); ctx.ellipse(rx + 38, ry - 24, 20, 13, 0.5, 0, Math.PI * 2); ctx.fill();
+
+            // Escalado no lineal del espectro de degradación (1.0x a 30.0x largo)
+            const visualL = 14 + Math.log(osm) * 26; // Crecimiento logarítmico visual hasta cubrir 180px en 30x
+            const visualW = Math.max(4.5, 9.5 - (osm * 0.15));
+            const alpha = Math.max(0.18, 0.95 - (hrs / 65) - (osm / 45));
+
+            // Halo difuso de arcilla/naranja (acrosoma y cromatina descondensada)
+            const grad = ctx.createRadialGradient(rx - 10, ry + 8, 2, rx - 10, ry + 8, visualL);
+            grad.addColorStop(0, `rgba(249, 115, 22, ${alpha})`);       // Naranja fuerte
+            grad.addColorStop(0.55, `rgba(217, 119, 6, ${alpha * 0.75})`); // Arcilla
+            grad.addColorStop(1, `rgba(154, 52, 18, 0)`);               // Terracota difuso
+
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.ellipse(rx - 10, ry + 8, visualL, visualW * 1.4, 0.18, 0, Math.PI * 2); ctx.fill();
+
+            // Núcleo cromatínico elongado central
+            ctx.fillStyle = `rgba(234, 88, 12, ${alpha * 0.85})`;
+            ctx.beginPath(); ctx.ellipse(rx - 12, ry + 8, visualL * 0.75, visualW * 0.7, 0.18, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = '#fed7aa';
+            ctx.fillText(`Fagocitado (${hrs}h • Espectro ${osm.toFixed(1)}x largo)`, 370, 228);
+
+            const st = document.getElementById('sperm-status');
+            if (osm >= 15.0) {
+                st.innerText = `Degradación Avanzada (${osm.toFixed(1)}x largo): Estela de hidrogel cromatínico en tono terracota/arcilla; invisible sin óptica avanzada.`;
+                st.style.color = "#f97316";
+            } else {
+                st.innerText = `Espectro de Degradación Activo (${osm.toFixed(1)}x largo): Ruptura de protaminas y pérdida flagelar.`;
+                st.style.color = "#fb923c";
+            }
+        }
+        drawSpermOsmosis();
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'en,pt,fr,ar,hi,bn,sw,id,vi,zh-CN,ru,de,it', layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
         }
