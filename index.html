@@ -267,20 +267,25 @@
                     <p>La teoría matemática de la información y la genética forense comparten un mismo fundamento probabilístico: cuantificar la incertidumbre y actualizar hipótesis rivales ($H_p$ frente a $H_d$) ante datos incompletos o degradados.</p>
 
                     <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
-                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver formalismo completo (Shannon, Replicador, LR y TPPR)</summary>
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver formalismo completo traducido (Shannon, Replicador y Redes Bayesianas)</summary>
                         <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
-                            <p><strong>1. Entropía de Shannon ($H$):</strong> Mide la incertidumbre promedio de un código o fuente de mensajes con probabilidades $p_i$:</p>
+                            <p><strong>1. Entropía de Shannon ($H$):</strong> Traduce la metáfora del <em>"libro mojado bajo la lluvia"</em> (Capa 1): mide cuánta incertidumbre o letras borradas quedan en un mensaje.</p>
                             <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
                                 $$H(X) = -\sum_{i=1}^{n} p_i \log_2 p_i$$
                             </p>
-                            <p><strong>2. Ecuación del Replicador (Selección y Flujo Evolutivo):</strong> Describe cómo cambia la frecuencia $x_i$ de una variante genética o cultural según su aptitud $f_i(\mathbf{x})$ frente a la aptitud media $\bar{f}(\mathbf{x})$:</p>
+                            <p style="font-size: 0.84rem; color: #475569;"><em>Dónde:</em> $H(X)$ es la incertidumbre total (en bits); $p_i$ es la probabilidad de cada variante o letra posible.</p>
+
+                            <p><strong>2. Ecuación del Replicador (Flujo Evolutivo):</strong> Explica cómo las variantes más útiles se multiplican y las menos adaptadas desaparecen sin que nadie las dirija.</p>
                             <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
                                 $$\dot{x}_i = x_i \left[ f_i(\mathbf{x}) - \bar{f}(\mathbf{x}) \right]$$
                             </p>
-                            <p><strong>3. Nivel de Subfuente ($LR_{\text{sub}}$) y Nivel de Actividad ($LR_{\text{act}}$):</strong> Pondera combinaciones genotípicas $\mathbf{g}$ con caída alélica $P(D \mid H, \phi)$ y parámetros de Transferencia ($t$), Persistencia ($p$), Prevalencia ($b$) y Recuperación ($r$):</p>
+                            <p style="font-size: 0.84rem; color: #475569;"><em>Dónde:</em> $x_i$ es la proporción de una variante; $\dot{x}_i$ es su velocidad de cambio; $f_i$ es su éxito individual frente al promedio del grupo $\bar{f}$.</p>
+
+                            <p><strong>3. Balanza Probabilística de Subfuente ($LR_{\text{sub}}$) y Actividad ($LR_{\text{act}}$):</strong> Traduce la <em>rectificación de los nombres</em> (Capa 4) separando identidad de acción.</p>
                             <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
                                 $$LR_{\text{sub}} = \frac{\sum_{\mathbf{g}} P(E \mid \mathbf{g}, \theta) \, P(\mathbf{g} \mid H_p)}{\sum_{\mathbf{g}} P(E \mid \mathbf{g}, \theta) \, P(\mathbf{g} \mid H_d)}, \qquad LR_{\text{act}} \approx \frac{t_p p_p r + (1 - t_p p_p r) b / LR_{\text{sub}}}{t_d p_d r + b / LR_{\text{sub}}}$$
                             </p>
+                            <p style="font-size: 0.84rem; color: #475569; margin-bottom: 0;"><em>Dónde:</em> $E$ es el perfil hallado; $H_p, H_d$ son las hipótesis rivales; $\mathbf{g}$ son los genotipos posibles; $\theta$ es la pérdida por degradación (<em>drop-out</em>); $t$ es transferencia, $p$ persistencia, $r$ recuperación y $b$ ruido de fondo.</p>
                         </div>
                     </details>
 
@@ -514,6 +519,7 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
                     <h3>Conciencia, Logos, Red de Indra y el Rostro y Corazón Náhuatl</h3>
                     <p>Todas las grandes tradiciones espirituales intuyeron que la conciencia no es un accidente aislado en un universo muerto, sino una propiedad relacional profunda. En la filosofía griega y el prólogo del Evangelio de Juan, el <em>Logos</em> es la razón ordenadora e inteligible que habita tanto el cosmos como la mente humana. En Oriente, la <em>Red de Indra</em> y el principio neoconfuciano <em>Li</em> enseñan que cada conciencia individual refleja la totalidad del universo.</p>
                     <p>En Mesoamérica, los sabios tlamatinime nahuas definieron la educación y el despertar de la conciencia como el arte de forjar <em>In Ixtli, In Yóllotl</em> ("un rostro sabio y un corazón firme"): la unión entre la lucidez intelectual y la resonancia ética. Para el derecho moderno y el <strong>Tribunal</strong>, reconocer la profundidad física y espiritual de la conciencia fundamenta la dignidad humana, la imputabilidad moral y la urgencia de proteger la libertad interior mediante los <strong>neuroderechos</strong>.</p>
+                    <p><strong>La Biología del Conocer y la Autopoiesis (Humberto Maturana):</strong> Desde Chile para el mundo, Humberto Maturana y Francisco Varela demostraron que los seres vivos son sistemas <em>autopoiéticos</em>: redes moleculares cerradas en su organización pero abiertas al flujo de materia y energía que se producen continuamente a sí mismas. Al formular que <em>"todo lo dicho es dicho por un observador"</em> y que el conocer es un hacer efectivo en el vivir, Maturana superó la falsa dicotomía entre mente y cuerpo, mostrando que la conciencia emerge en el <em>lenguajear</em> y en la emoción fundamental que hace posible lo social: la aceptación del otro como un legítimo otro en la convivencia.</p>
                 </div>
             </div>
 
@@ -567,17 +573,33 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
                     <p>Las estructuras rígidas son <strong>frágiles</strong>: ante un impacto inesperado se quiebran. Las estructuras <strong>robustas</strong> resisten sin cambiar, pero las estructuras <strong>antifrágiles</strong> (Nassim Taleb) utilizan las perturbaciones y errores pequeños para aprender y fortalecerse.</p>
                     <p>Del mismo modo, mientras las cámaras de eco digitales amplifican el ruido y polarizan, el diseño regenerativo crea fronteras porosas donde la diversidad de perspectivas nutre la inteligencia colectiva.</p>
                 </div>
-                                <div class="layer-panel" data-panel="c3">
-                    <h3>Psicología Social de las Cámaras de Eco, Prigogine y Cooperación Evolutiva</h3>
-                    <p>Desde la psicología social y la sociología de redes, los entornos digitales optimizados para capturar atención explotan el sesgo de confirmación y la homofilia, fragmentando la conciencia colectiva en cámaras de eco polarizadas donde cada grupo pierde empatía epistémica hacia el otro.</p>
-                    <p>La termodinámica de sistemas abiertos de Ilya Prigogine demuestra que solo las <strong>estructuras disipativas</strong> con fronteras permeables logran exportar entropía y crear orden complejo ($\frac{dS}{dt} = \frac{d_e S}{dt} + \frac{d_i S}{dt}$). En teoría de juegos evolutivos (Axelrod y Nowak), la cooperación supera al egoísmo destructivo cuando la memoria y la recurrencia de los vínculos superan el umbral crítico: <strong>$\delta &gt; \frac{c}{b}$</strong>.</p>
+                <div class="layer-panel" data-panel="c3">
+                    <h3>Estructuras Disipativas, Antifragilidad y Umbral de Cooperación</h3>
+                    <p>Desde la psicología social, los entornos digitales diseñados para capturar atención explotan el sesgo de confirmación y la homofilia, fragmentando la conciencia colectiva en cámaras de eco polarizadas donde cada grupo pierde empatía epistémica hacia el otro.</p>
+
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver formalismo traducido (Prigogine y Umbral de Cooperación)</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <p><strong>1. Estructuras Disipativas (Ilya Prigogine):</strong> Traduce la metáfora del <em>"bosque que recicla cada hoja"</em> (Capa 1): un sistema vivo se mantiene ordenado exportando desorden hacia afuera a través de fronteras permeables.</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$\frac{dS}{dt} = \frac{d_e S}{dt} + \frac{d_i S}{dt} \le 0 \quad \text{con} \quad \frac{d_i S}{dt} \ge 0$$
+                            </p>
+                            <p style="font-size: 0.84rem; color: #475569;"><em>Dónde:</em> $dS/dt$ es el cambio total de desorden (entropía) del sistema; $d_i S / dt$ es el desorden que se genera adentro al funcionar; y $d_e S / dt$ es el desorden que se exporta hacia el exterior para conservar la armonía interna.</p>
+
+                            <p><strong>2. Estabilidad de la Cooperación (Axelrod y Nowak):</strong> Explica matemáticamente por qué confiar y ayudar vence al egoísmo cuando las relaciones tienen futuro y memoria.</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$\delta > \frac{c}{b}$$
+                            </p>
+                            <p style="font-size: 0.84rem; color: #475569; margin-bottom: 0;"><em>Dónde:</em> $\delta$ es la "sombra del futuro" (qué tanto nos importa volver a encontrarnos); $c$ es el costo de ayudar a otro; y $b$ es el beneficio mutuo recibido. Si las instituciones garantizan continuidad ($\delta$ alto), cooperar siempre conviene más que traicionar.</p>
+                        </div>
+                    </details>
                 </div>
                 <div class="layer-panel" data-panel="c4">
-                    <h3>Conciencia Planetaria, Pluralismo Científico y Fuerzas Espirituales de América</h3>
-                    <p>La civilización emergente requiere superar la fractura moderna entre ciencia, ética y naturaleza. Aquí convergen el mandato judeocristiano de <em>Tikkun Olam</em> (corresponsabilidad humana en la reparación del mundo), la virtud confuciana <em>Ren</em> (benevolencia recíproca) y la sabiduría viva de Abya Yala: el principio maya <em>In Lak’ech Ala K’in</em> ("Yo soy otro tú, tú eres otro yo"), el <em>Ayni</em> y el <em>Sumak Kawsay</em> andinos (reciprocidad simétrica y Buen Vivir con la <em>Pachamama</em>) y el <em>Kvme Mongen</em> mapuche.</p>
+                    <h3>Conciencia Planetaria, Biología del Amor y Fuerzas Espirituales de América</h3>
+                    <p>La civilización emergente requiere superar la fractura moderna entre ciencia, ética y naturaleza. Aquí convergen el mandato judeocristiano de <em>Tikkun Olam</em> (corresponsabilidad en la reparación del mundo), la virtud confuciana <em>Ren</em> (benevolencia recíproca), la <strong>biología del amor de Humberto Maturana</strong> (reconocer al otro como un legítimo otro sin exigirle sometimiento) y la sabiduría viva de Abya Yala: el principio maya <em>In Lak’ech Ala K’in</em> ("Yo soy otro tú, tú eres otro yo"), el <em>Ayni</em> y el <em>Sumak Kawsay</em> andinos y el <em>Kvme Mongen</em> mapuche.</p>
                     <p><strong>Las dos caras de la moneda (Pluralismo sin sesgos):</strong> Para blindar la investigación frente a sesgos políticos o dogmas institucionales, esta enciclopedia impulsa un espacio editorial abierto donde escuelas contendientes debaten en el límite interdisciplinario con transparencia metodológica, sometiendo cada afirmación al escrutinio de la evidencia y la deliberación libre ante el <strong>Tribunal</strong> de la razón pública.</p>
                 </div>
-                
+
             </div>
         </section>
         <!-- CAPÍTULO 06: SIMULACIÓN MESOSCÓPICA E INTEGRACIÓN BIOTECNOLÓGICA -->
@@ -603,12 +625,25 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
                     <p>En 1952, Alan Turing demostró que dos sustancias que reaccionan y se difunden a distintas velocidades (un activador local y un inhibidor rápido) rompen espontáneamente la simetría y crean orden biológico. Hoy, la <strong>simulación mesoscópica</strong> permite diseñar organoides cerebrales, tejidos regenerativos y biosensores híbridos probando millones de escenarios virtuales antes del laboratorio húmedo.</p>
                 </div>
                 <div class="layer-panel" data-panel="c3">
-                    <h3>Ecuaciones de Reacción-Difusión y Dinámica Mesoscópica (Turing / Gray-Scott)</h3>
-                    <p>A escala mesoscópica (10 nm – 100 μm), las fluctuaciones térmicas y el acoplamiento colectivo coexisten. La morfogénesis tisular y la autoorganización celular se modelan mediante sistemas acoplados de reacción-difusión:</p>
-                    <p style="text-align: center; background: #f0fdf4; padding: 0.6rem; border-radius: 6px; border: 1px solid #bbf7d0;">
-                        $$\frac{\partial u}{\partial t} = D_u \nabla^2 u + f(u,v), \qquad \frac{\partial v}{\partial t} = D_v \nabla^2 v + g(u,v) \quad (D_v \gg D_u)$$
-                    </p>
-                    <p style="font-size: 0.88rem; color: #475569; margin-bottom: 0;">Cuando la difusión del inhibidor $D_v$ supera críticamente a la del activador $D_u$, emerge una inestabilidad de Turing con longitud de onda característica $\lambda_T$ que guía la diferenciación celular.</p>
+                    <h3>Ecuaciones de Reacción-Difusión (Turing) e Hidrogeles Mesoscópicos</h3>
+                    <p>A escala mesoscópica (10 nm – 100 μm), las fluctuaciones térmicas y el acoplamiento colectivo coexisten, gobernando tanto la morfogénesis de tejidos vivos como la descondensación osmótica de la cromatina espermática.</p>
+
+                    <details style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                        <summary style="font-weight: 700; color: #065f46; cursor: pointer;">📐 Ver formalismo traducido (Morfogénesis de Turing y Dilución Volumétrica)</summary>
+                        <div style="margin-top: 0.85rem; font-size: 0.92rem; color: #1e293b;">
+                            <p><strong>1. Reacción-Difusión de Alan Turing:</strong> Traduce el juego del <em>"gato y el ratón celular"</em> (Capa 1): cómo dos señales químicas crean manchas, rayas o redes vasculares sin un plano central.</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$\frac{\partial u}{\partial t} = D_u \nabla^2 u + f(u,v), \qquad \frac{\partial v}{\partial t} = D_v \nabla^2 v + g(u,v) \quad (D_v \gg D_u)$$
+                            </p>
+                            <p style="font-size: 0.84rem; color: #475569;"><em>Dónde:</em> $u$ es la concentración del activador local; $v$ es el inhibidor de largo alcance; $D_u, D_v$ son sus velocidades de difusión (el inhibidor viaja mucho más rápido, $D_v \gg D_u$); y $f, g$ son sus reacciones químicas locales.</p>
+
+                            <p><strong>2. Escalado Volumétrico y Atenuación Óptica en Microscopía:</strong> Explica por qué una cabeza espermática fagocitada pierde contraste bajo el microscopio óptico al descondensarse.</p>
+                            <p style="text-align: center; background: #fff; padding: 0.6rem; border-radius: 6px; border: 1px solid #d1fae5;">
+                                $$\frac{V(t)}{V_0} = \lambda_L \, \lambda_W^2, \qquad C(t) = C_0 \left(\frac{V(t)}{V_0}\right)^{-1}$$
+                            </p>
+                            <p style="font-size: 0.84rem; color: #475569; margin-bottom: 0;"><em>Dónde:</em> $V/V_0$ es la expansión de volumen respecto al tamaño inicial; $\lambda_L$ y $\lambda_W$ son los factores de estiramiento en largo y ancho; y $C(t)$ es la densidad restante del colorante nuclear frente al ruido del fondo.</p>
+                        </div>
+                    </details>
                 </div>
                 <div class="layer-panel" data-panel="c4">
                     <h3>Gobernanza Biotecnológica, Acceso Abierto y Prudencia</h3>
@@ -663,7 +698,6 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
                     </div>
                 </div>
             </div>
-            <!-- Herramienta 3: Microscopía Mesoscópica Forense (Fagocitosis e Hinchazón Osmótica) -->
             <!-- Herramienta 3: Microscopía Mesoscópica Forense (Fagocitosis y Espectro de Degradación) -->
             <div class="card" style="margin-top: 1.5rem; border-top: 4px solid #ea580c;">
                 <span class="chapter-tag" style="background: #ffedd5; color: #9a3412;">Microscopía Forense • Dinámica Osmótica y Degradación (ISFG)</span>
@@ -917,6 +951,7 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
 
                 <h3 style="color: #7c3aed; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.4rem;">Eje Filosófico, Jurídico y Sabidurías de Oriente y Abya Yala</h3>
                 <ul style="margin-left: 1.25rem; margin-bottom: 0; color: #334155;">
+                    <li style="margin-bottom: 0.45rem;"><strong>Maturana, H., &amp; Varela, F. (1984).</strong> <em>El árbol del conocimiento: Las bases biológicas del entendimiento humano</em>. Editorial Universitaria.</li>
                     <li style="margin-bottom: 0.45rem;"><strong>Estermann, J. (2006).</strong> <em>Filosofía andina: Sabiduría indígena para un mundo nuevo</em>. ISEAT.</li>
                     <li style="margin-bottom: 0.45rem;"><strong>Jullien, F. (1995).</strong> <em>La propensión de las cosas: Para una historia de la eficacia en China</em>. Anthropos.</li>
                     <li style="margin-bottom: 0.45rem;"><strong>León-Portilla, M. (1956/2006).</strong> <em>La filosofía náhuatl estudiada en sus fuentes</em>. UNAM.</li>
@@ -1164,34 +1199,38 @@ print(round(post["Hp"] / post["Hd"], 2))</pre>
             // Núcleo arriñonado del macrófago en terracota intenso
             ctx.fillStyle = 'rgba(194, 65, 12, 0.55)';
             ctx.beginPath(); ctx.ellipse(rx + 38, ry - 24, 20, 13, 0.5, 0, Math.PI * 2); ctx.fill();
+            // Escalado no lineal bidimensional (Crecimiento acoplado en Largo y Ancho -> Nube de hidrogel)
+            const visualL = 14 + Math.log(osm) * 24;   // Largo crece hasta ~95 px (radio)
+            const visualW = 8 + Math.log(osm) * 14.5;  // Ancho crece hasta ~57 px (radio)
+            
+            // Al expandirse V ~ L * W^2, la concentración óptica cae drásticamente hacia el ruido de fondo
+            const alpha = Math.max(0.05, 0.92 * Math.pow(osm, -0.68) - (hrs / 180));
 
-            // Escalado no lineal del espectro de degradación (1.0x a 30.0x largo)
-            const visualL = 14 + Math.log(osm) * 26; // Crecimiento logarítmico visual hasta cubrir 180px en 30x
-            const visualW = Math.max(4.5, 9.5 - (osm * 0.15));
-            const alpha = Math.max(0.18, 0.95 - (hrs / 65) - (osm / 45));
-
-            // Halo difuso de arcilla/naranja (acrosoma y cromatina descondensada)
-            const grad = ctx.createRadialGradient(rx - 10, ry + 8, 2, rx - 10, ry + 8, visualL);
-            grad.addColorStop(0, `rgba(249, 115, 22, ${alpha})`);       // Naranja fuerte
+            // Halo difuso de arcilla/naranja (acrosoma y cromatina descondensada expandida en 2D)
+            const grad = ctx.createRadialGradient(rx - 8, ry + 6, 2, rx - 8, ry + 6, visualL);
+            grad.addColorStop(0, `rgba(249, 115, 22, ${alpha})`);         // Naranja fuerte
             grad.addColorStop(0.55, `rgba(217, 119, 6, ${alpha * 0.75})`); // Arcilla
-            grad.addColorStop(1, `rgba(154, 52, 18, 0)`);               // Terracota difuso
+            grad.addColorStop(1, `rgba(154, 52, 18, 0)`);                 // Terracota difuso
 
             ctx.fillStyle = grad;
-            ctx.beginPath(); ctx.ellipse(rx - 10, ry + 8, visualL, visualW * 1.4, 0.18, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(rx - 8, ry + 6, visualL, visualW, 0.18, 0, Math.PI * 2); ctx.fill();
 
-            // Núcleo cromatínico elongado central
+            // Núcleo cromatínico expandido bidimensionalmente
             ctx.fillStyle = `rgba(234, 88, 12, ${alpha * 0.85})`;
-            ctx.beginPath(); ctx.ellipse(rx - 12, ry + 8, visualL * 0.75, visualW * 0.7, 0.18, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(rx - 10, ry + 6, visualL * 0.72, visualW * 0.72, 0.18, 0, Math.PI * 2); ctx.fill();
 
+            // Etiquetas dinámicas de expansión lineal y dilución óptica
+            const linL = (1 + (osm - 1) * 0.45).toFixed(1);
+            const linW = (1 + (osm - 1) * 0.28).toFixed(1);
             ctx.fillStyle = '#fed7aa';
-            ctx.fillText(`Fagocitado (${hrs}h • Espectro ${osm.toFixed(1)}x largo)`, 370, 228);
+            ctx.fillText(`Fagocitado (${hrs}h • Largo ${linL}x • Ancho ${linW}x)`, 360, 228);
 
             const st = document.getElementById('sperm-status');
-            if (osm >= 15.0) {
-                st.innerText = `Degradación Avanzada (${osm.toFixed(1)}x largo): Estela de hidrogel cromatínico en tono terracota/arcilla; invisible sin óptica avanzada.`;
+            if (osm >= 20.0 || (osm >= 12.0 && debris >= 70)) {
+                st.innerText = `Límite Óptico Alcanzado (Largo ${linL}x, Ancho ${linW}x): Cromatina diluida en el fondo sucio; invisible al ojo humano.`;
                 st.style.color = "#f97316";
             } else {
-                st.innerText = `Espectro de Degradación Activo (${osm.toFixed(1)}x largo): Ruptura de protaminas y pérdida flagelar.`;
+                st.innerText = `Expansión Osmótica 2D Activa (Largo ${linL}x, Ancho ${linW}x): Descondensación bidimensional y pérdida flagelar.`;
                 st.style.color = "#fb923c";
             }
         }
